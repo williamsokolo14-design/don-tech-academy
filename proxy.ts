@@ -11,6 +11,7 @@ export default auth.middleware({
     "/register",
     "/api/auth/*",
     "/api/certificates/verify/*",
+    "/api/resources/*",
     "/api/payments/paystack/webhook"
   ]
 });
