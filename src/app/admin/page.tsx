@@ -1,0 +1,27 @@
+import Link from "next/link";
+import { requireRole } from "@/lib/auth/authorization";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+
+export default async function super_adminDashboardPage() {
+  const profile = await requireRole(["super_admin"]);
+  return (
+    <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]">
+      <div className="mx-auto max-w-6xl">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link>
+          <SignOutButton />
+        </header>
+        <section className="mt-14">
+          <p className="text-xs font-bold tracking-[0.2em] text-[#d6ad55]">SUPER_ADMIN PORTAL</p>
+          <h1 className="mt-4 text-4xl font-black">Welcome, {profile.full_name}.</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/50">Your academy control centre will manage users, programmes, courses, payments, certificates, and platform reporting.</p>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">User administration</h2><p className="mt-3 text-sm leading-6 text-white/45">Manage learner and instructor accounts and controlled role assignments.</p><span className="mt-5 inline-block text-xs text-[#d6ad55]">Module planned</span></article>
+            <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">Programmes and courses</h2><p className="mt-3 text-sm leading-6 text-white/45">Publish and maintain the academy learning catalogue.</p><span className="mt-5 inline-block text-xs text-[#d6ad55]">Module planned</span></article>
+            <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">Platform oversight</h2><p className="mt-3 text-sm leading-6 text-white/45">Review enrolments, payment events, certificates, and audit activity.</p><span className="mt-5 inline-block text-xs text-[#d6ad55]">Module planned</span></article>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}
