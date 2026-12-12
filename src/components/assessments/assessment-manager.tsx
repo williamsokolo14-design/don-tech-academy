@@ -43,15 +43,16 @@ export function AssessmentManager() {
 
   async function addQuestion(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (!selected) return;
+    const formElement = event.currentTarget;
     setBusy(true); setError(""); setNotice("");
-    const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const data = Object.fromEntries(new FormData(formElement).entries());
     const objective = ["single_choice", "multiple_choice", "true_false"].includes(questionType);
     const options = objective ? optionsText.split("\n").map(line => ({ text: line.replace(/^\*\s?/, "").trim(), isCorrect: line.trim().startsWith("*") })).filter(o => o.text) : [];
     try {
       const response = await fetch(`/api/manage/assessments/${selected}/questions`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, questionType, options }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Could not add question.");
-      event.currentTarget.reset(); await load(); setNotice("Question added successfully.");
+      formElement.reset(); await load(); setNotice("Question added successfully.");
     } catch (e) { setError(e instanceof Error ? e.message : "Request failed."); }
     finally { setBusy(false); }
   }
