@@ -20,7 +20,7 @@ export function CatalogManager() {
     setProgrammes(pd.programmes); setCourses(cd.courses);
   }, []);
 
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
 
   async function create(event: FormEvent<HTMLFormElement>, kind: "programmes" | "courses") {
     event.preventDefault(); setBusy(true); setError("");
