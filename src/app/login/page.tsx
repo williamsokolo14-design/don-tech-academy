@@ -44,6 +44,7 @@ export default function LoginPage() {
           <label className="block text-sm text-white/70">Password
             <input required type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-white outline-none focus:border-[#d6ad55]" />
           </label>
+          <div className="-mt-2 text-right"><Link href="/forgot-password" className="text-xs text-[#d6ad55] hover:underline">Forgot password?</Link></div>
           {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
           <button disabled={busy} className="w-full rounded-xl bg-[#d6ad55] px-5 py-3 font-bold text-black disabled:opacity-60">{busy ? "Signing in…" : "Sign in"}</button>
         </form>
