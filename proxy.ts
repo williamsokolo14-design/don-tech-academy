@@ -9,6 +9,8 @@ export default auth.middleware({
     "/verify/*",
     "/login",
     "/register",
+    "/forgot-password",
+    "/reset-password",
     "/api/auth/*",
     "/api/certificates/verify/*",
     "/api/resources/*",
