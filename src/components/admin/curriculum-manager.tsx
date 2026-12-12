@@ -1,0 +1,55 @@
+"use client";
+
+import Link from "next/link";
+import { FormEvent, useCallback, useEffect, useState } from "react";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+
+type Module = { id: string; title: string; description: string; position: number };
+
+export function CurriculumManager({ courseId, courseTitle }: { courseId: string; courseTitle: string }) {
+  const [modules, setModules] = useState<Module[]>([]);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [selectedModule, setSelectedModule] = useState("");
+
+  const load = useCallback(async () => {
+    const response = await fetch(`/api/admin/courses/${courseId}/modules`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Unable to load modules.");
+    setModules(data.modules);
+    if (!selectedModule && data.modules.length) setSelectedModule(data.modules[0].id);
+  }, [courseId, selectedModule]);
+
+  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+
+  async function submit(event: FormEvent<HTMLFormElement>, kind: "module" | "lesson") {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const payload = Object.fromEntries(new FormData(form).entries());
+    setBusy(true); setError("");
+    const endpoint = kind === "module"
+      ? `/api/admin/courses/${courseId}/modules`
+      : `/api/admin/modules/${selectedModule}/lessons`;
+    try {
+      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not save curriculum item.");
+      form.reset();
+      await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Request failed."); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-5xl">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><Link href="/admin/catalog" className="text-xs text-white/50">Catalogue</Link><SignOutButton /></div></header>
+      <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">CURRICULUM EDITOR</p><h1 className="mt-3 text-4xl font-black">{courseTitle}</h1>
+      {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <form onSubmit={e => submit(e, "module")} className="space-y-4 rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="text-xl font-bold">Add module</h2><input name="title" required minLength={2} maxLength={160} placeholder="Module title" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><textarea name="description" rows={3} maxLength={3000} placeholder="Module description" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><input name="position" type="number" min="0" defaultValue={modules.length} className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><button disabled={busy} className="rounded-full bg-[#d6ad55] px-5 py-3 text-xs font-bold text-black">Add module</button></form>
+        <form onSubmit={e => submit(e, "lesson")} className="space-y-4 rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="text-xl font-bold">Add lesson</h2><select required value={selectedModule} onChange={e => setSelectedModule(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm"><option value="">Choose module</option>{modules.map(m => <option key={m.id} value={m.id}>{m.title}</option>)}</select><input name="title" required minLength={2} maxLength={160} placeholder="Lesson title" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><input name="summary" maxLength={1000} placeholder="Lesson summary" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><textarea name="contentMarkdown" rows={4} maxLength={50000} placeholder="Lesson notes / Markdown content" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><input name="videoAssetId" placeholder="Video asset ID (optional)" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><div className="grid grid-cols-2 gap-3"><input name="durationSeconds" type="number" min="0" placeholder="Duration (seconds)" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /><input name="position" type="number" min="0" defaultValue="0" placeholder="Position" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" /></div><label className="flex items-center gap-2 text-xs text-white/60"><input name="isPreview" type="checkbox" value="true" /> Allow as preview lesson</label><button disabled={busy || !selectedModule} className="rounded-full bg-[#d6ad55] px-5 py-3 text-xs font-bold text-black disabled:opacity-50">Add lesson</button></form>
+      </div>
+      <section className="mt-12"><h2 className="text-2xl font-bold">Course modules</h2><div className="mt-5 space-y-3">{modules.map(m => <article key={m.id} className="rounded-xl border border-white/10 bg-[#111] p-5"><h3 className="font-semibold">{m.position + 1}. {m.title}</h3><p className="mt-2 text-sm text-white/45">{m.description}</p></article>)}{modules.length === 0 && <p className="text-sm text-white/40">No modules yet. Add the first module above.</p>}</div></section>
+    </div></main>
+  );
+}
