@@ -7,7 +7,6 @@ import {
   Code2,
   GraduationCap,
   Laptop,
-  Menu,
   ShieldCheck,
   Sparkles,
   Users
