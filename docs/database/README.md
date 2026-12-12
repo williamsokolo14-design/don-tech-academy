@@ -16,6 +16,7 @@ Apply these SQL files in numeric order against a dedicated development database,
 4. `004_certificates.sql`
 5. `005_payments.sql`
 6. `006_notifications.sql`
+7. `007_course_resources.sql`
 
 Use a direct, non-pooled Neon connection for schema migrations. These files are committed as source; they have not been applied to a live database by this repository workflow. Do not run them against a production database before testing them on a disposable development branch and taking a backup.
 
@@ -30,7 +31,7 @@ Registration creates an identity through Neon Managed Auth and calls `POST /api/
 ## Verification checklist
 
 - [ ] Create a dedicated Neon project/branch and enable Neon Managed Auth.
-- [ ] Apply all six SQL migrations to a development database.
+- [ ] Apply all seven SQL migrations to a development database.
 - [ ] Configure application environment variables in a secret manager.
 - [ ] Register a new user and verify a student profile is created.
 - [ ] Verify repeat provisioning does not change the existing role.
