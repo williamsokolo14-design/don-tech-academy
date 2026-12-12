@@ -32,13 +32,16 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
+        id: install
         run: npm install --no-audit --no-fund
 
       - name: Lint
         run: npm run lint
 
       - name: Type check
+        if: always() && steps.install.outcome == 'success'
         run: npm run typecheck
 
       - name: Production build
+        if: always() && steps.install.outcome == 'success'
         run: npm run build
