@@ -5,6 +5,13 @@ import { FormEvent, useCallback, useEffect, useState } from "react";
 type Resource = { id: string; title: string; description: string; file_name: string; file_size_bytes: number; is_preview: boolean; status: string; lesson_title: string | null };
 
 const maxBytes = 50 * 1024 * 1024;
+const mimeByExtension: Record<string, string> = {
+  pdf: "application/pdf", txt: "text/plain", md: "text/markdown", csv: "text/csv", zip: "application/zip",
+  png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", doc: "application/msword",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xls: "application/vnd.ms-excel",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ppt: "application/vnd.ms-powerpoint",
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+};
 
 export function CourseResourceManager({ courseId }: { courseId: string }) {
   const [resources, setResources] = useState<Resource[]>([]);
@@ -30,6 +37,8 @@ export function CourseResourceManager({ courseId }: { courseId: string }) {
     const fields = new FormData(form);
     try {
       if (file.size > maxBytes) throw new Error("This file is larger than the 50 MB limit.");
+      const extension = file.name.split(".").pop()?.toLowerCase() || "";
+      const contentType = file.type || mimeByExtension[extension] || "application/octet-stream";
       const preparedResponse = await fetch(`/api/admin/courses/${courseId}/resources`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -37,7 +46,7 @@ export function CourseResourceManager({ courseId }: { courseId: string }) {
           title: fields.get("title"),
           description: fields.get("description"),
           fileName: file.name,
-          contentType: file.type,
+          contentType,
           fileSizeBytes: file.size,
           isPreview: fields.get("isPreview") === "true"
         })
