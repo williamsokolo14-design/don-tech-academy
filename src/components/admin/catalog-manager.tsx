@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
 type Programme = { id: string; title: string; slug: string; status: string; course_count: number };
 type Course = { id: string; title: string; slug: string; status: string; programme_title: string | null; module_count: number };
 
 export function CatalogManager() {
-  const router = useRouter();
   const [programmes, setProgrammes] = useState<Programme[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [error, setError] = useState("");
@@ -26,13 +24,14 @@ export function CatalogManager() {
 
   async function create(event: FormEvent<HTMLFormElement>, kind: "programmes" | "courses") {
     event.preventDefault(); setBusy(true); setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch(`/api/admin/${kind}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Creation failed.");
-      event.currentTarget.reset();
+      formElement.reset();
       await load();
     } catch (e) { setError(e instanceof Error ? e.message : "Request failed."); }
     finally { setBusy(false); }
@@ -41,7 +40,6 @@ export function CatalogManager() {
   async function changeStatus(kind: "courses" | "programmes", id: string, status: string) {
     setError("");
     try {
-      const key = kind === "courses" ? "courseId" : "programmeId";
       const response = await fetch(`/api/admin/${kind}/${id}/status`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Status update failed.");
