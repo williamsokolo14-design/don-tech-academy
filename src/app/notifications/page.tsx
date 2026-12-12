@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireProfile } from "@/lib/auth/authorization";
 import { db } from "@/lib/db";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { MarkReadButton } from "@/components/notifications/mark-read-button";
 
 export default async function NotificationsPage() {
   const profile = await requireProfile();
@@ -42,6 +43,7 @@ export default async function NotificationsPage() {
               <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-white/65">{item.body}</p>
               {item.category === "announcement" && <Link href="/announcements" className="mt-4 inline-block text-xs font-semibold text-[#d6ad55]">Read announcement →</Link>}
               <p className="mt-3 text-[11px] text-white/35">{new Date(item.created_at).toLocaleString("en-NG")}</p>
+              {!item.read_at && <MarkReadButton notificationId={item.id} />}
             </article>
           ))}</div>}
       </div>
