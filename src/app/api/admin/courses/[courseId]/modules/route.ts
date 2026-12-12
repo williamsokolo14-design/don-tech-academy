@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { authorizeApi } from "@/lib/auth/api-authorization";
+import { authorizeCourseApi } from "@/lib/auth/api-authorization";
 
 export const runtime = "nodejs";
 
 type Context = { params: Promise<{ courseId: string }> };
 
 export async function GET(_request: NextRequest, context: Context) {
-  const access = await authorizeApi(["super_admin"]);
-  if (access.response) return access.response;
   const { courseId } = await context.params;
+  const access = await authorizeCourseApi(courseId);
+  if (access.response) return access.response;
   const result = await db.query(
     `SELECT id, course_id, title, description, position, created_at
        FROM course_modules WHERE course_id = $1 ORDER BY position ASC`,
