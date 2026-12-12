@@ -36,6 +36,15 @@ export async function POST(_request: Request, context: Context) {
       return NextResponse.json({ error: "The assessment time has expired." }, { status: 410 });
     }
 
+    await client.query(
+      `INSERT INTO assessment_answers (attempt_id, question_id, response)
+       SELECT $1, q.id, 'null'::jsonb
+         FROM assessment_questions q
+        WHERE q.assessment_id = $2
+       ON CONFLICT (attempt_id, question_id) DO NOTHING`,
+      [attemptId, attempt.assessment_id]
+    );
+
     const grading = await client.query(
       `SELECT q.id, q.question_type, q.points, ans.id AS answer_id, ans.response,
               COALESCE(
