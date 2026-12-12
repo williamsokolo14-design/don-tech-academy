@@ -23,7 +23,7 @@ export function AssessmentReviewManager() {
     if (!response.ok) throw new Error(data.error || "Unable to load review queue.");
     setReviews(data.reviews);
   }, []);
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
 
   async function openReview(id: string) {
     setSelected(id); setError(""); setNotice("");
