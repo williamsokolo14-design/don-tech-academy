@@ -17,7 +17,18 @@ export async function GET() {
       ORDER BY cert.issued_at DESC
       LIMIT 250`
   );
-  return NextResponse.json({ certificates: result.rows });
+  const eligible = await db.query(
+    `SELECT e.id AS enrolment_id, p.full_name AS student_name, p.email AS student_email,
+            c.title AS course_title, e.completed_at
+       FROM enrolments e
+       JOIN profiles p ON p.id = e.student_id
+       JOIN courses c ON c.id = e.course_id
+       LEFT JOIN certificates cert ON cert.enrolment_id = e.id
+      WHERE e.status = 'completed' AND cert.id IS NULL
+      ORDER BY e.completed_at DESC NULLS LAST
+      LIMIT 250`
+  );
+  return NextResponse.json({ certificates: result.rows, eligibleEnrolments: eligible.rows });
 }
 
 export async function POST(request: NextRequest) {
