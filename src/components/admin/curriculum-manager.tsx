@@ -34,7 +34,7 @@ export function CurriculumManager({ courseId, courseTitle, basePath = "/admin" }
     setLessons(data.lessons);
   }, [selectedModule]);
 
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
   useEffect(() => { loadLessons().catch(e => setError(e.message)); }, [loadLessons]);
 
   async function uploadVideo() {
