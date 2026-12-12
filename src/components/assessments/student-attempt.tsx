@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
 type Option = { id: string; text: string; position: number };
-type Question = { id: string; question_type: string; prompt: string; points: string | number; position: number; options: Option[] };
+type Question = { id: string; question_type: string; prompt: string; points: string | number; position: number; options: Option[]; saved_response: string | string[] | null };
 type AttemptData = { id: string; status: string; expiresAt: string | null; title: string; instructions: string };
 
 export function StudentAttempt({ attemptId }: { attemptId: string }) {
@@ -20,7 +20,7 @@ export function StudentAttempt({ attemptId }: { attemptId: string }) {
     const response = await fetch(`/api/student/attempts/${attemptId}`);
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Unable to open this attempt.");
-    setAttempt(data.attempt); setQuestions(data.questions || []);
+    setAttempt(data.attempt); setQuestions(data.questions || []);\n    setAnswers(Object.fromEntries((data.questions || []).filter((q: Question) => q.saved_response !== null && q.saved_response !== undefined).map((q: Question) => [q.id, q.saved_response])));
   }, [attemptId]);
 
   useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
