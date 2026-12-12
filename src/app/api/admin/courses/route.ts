@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
   const title = typeof input.title === "string" ? input.title.trim() : "";
   const summary = typeof input.summary === "string" ? input.summary.trim() : "";
   const description = typeof input.description === "string" ? input.description.trim() : "";
-  const programmeId = typeof input.programmeId === "string" ? input.programmeId : null;
+  const programmeId = typeof input.programmeId === "string" && input.programmeId.length > 0 ? input.programmeId : null;
   const slug = typeof input.slug === "string" ? input.slug.trim().toLowerCase() : title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
   if (title.length < 3 || title.length > 160 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || summary.length > 500 || description.length > 10000) {
     return NextResponse.json({ error: "Provide a valid title, slug, summary, and description." }, { status: 400 });
