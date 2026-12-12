@@ -19,7 +19,7 @@ export function AdminCertificateManager() {
     if (!response.ok) throw new Error(data.error || "Unable to load certificates.");
     setEligible(data.eligibleEnrolments || []); setCertificates(data.certificates || []);
   }, []);
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
 
   async function revoke(certificateId: string) {
     const reason = window.prompt("Why is this certificate being revoked? (Minimum 8 characters)");
