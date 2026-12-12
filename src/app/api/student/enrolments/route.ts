@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       `INSERT INTO enrolments (student_id, course_id, status)
        VALUES ($1, $2, 'pending')
        ON CONFLICT (student_id, course_id) DO UPDATE
-         SET updated_at = NOW()
+         SET status = CASE WHEN enrolments.status = 'cancelled' THEN 'pending'::enrolment_status ELSE enrolments.status END,\n             updated_at = NOW()
        RETURNING id, status, course_id`,
       [access.profile!.id, courseId]
     );
