@@ -39,5 +39,33 @@ export async function PUT(request: NextRequest) {
      RETURNING lesson_id, last_position_seconds, completed_at, updated_at`,
     [access.profile!.id, lessonId, position, completed]
   );
+  if (completed) {
+    await db.query(
+      `UPDATE enrolments e
+          SET status = 'completed', completed_at = COALESCE(e.completed_at, NOW()), updated_at = NOW()
+        WHERE e.student_id = $1
+          AND e.status = 'active'
+          AND EXISTS (
+            SELECT 1 FROM courses c
+             WHERE c.id = e.course_id
+               AND EXISTS (
+                 SELECT 1 FROM course_modules m
+                 JOIN lessons l ON l.module_id = m.id
+                  WHERE m.course_id = c.id AND l.status = 'published'
+               )
+          )
+          AND NOT EXISTS (
+            SELECT 1 FROM course_modules m
+            JOIN lessons l ON l.module_id = m.id
+             WHERE m.course_id = e.course_id AND l.status = 'published'
+               AND NOT EXISTS (
+                 SELECT 1 FROM lesson_progress lp
+                  WHERE lp.lesson_id = l.id AND lp.student_id = e.student_id
+                    AND lp.completed_at IS NOT NULL
+               )
+          )`,
+      [access.profile!.id]
+    );
+  }
   return NextResponse.json({ progress: result.rows[0] });
 }
