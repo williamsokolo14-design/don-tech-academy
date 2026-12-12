@@ -17,7 +17,7 @@ export async function GET(_request: Request, context: Context) {
             a.title, a.kind, a.pass_mark
        FROM assessment_attempts at
        JOIN assessments a ON a.id = at.assessment_id
-      WHERE at.id = $1 AND at.student_id = $1
+      WHERE at.id = $1 AND at.student_id = $2
       LIMIT 1`,
     [attemptId, access.profile!.id]
   );
