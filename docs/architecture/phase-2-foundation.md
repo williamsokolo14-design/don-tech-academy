@@ -3,7 +3,7 @@
 ## Decisions and boundaries
 
 - PostgreSQL is the target relational database.
-- The authentication provider is intentionally **not selected yet**. Keep provider-specific SDKs out of application code until the owner chooses Neon Auth or Supabase Auth.
+- Neon Managed Auth is the selected authentication provider for the application integration. A dedicated Neon project and Managed Auth branch still need to be provisioned and configured.
 - The application must derive identity from a verified server-side session. Never trust a user ID, role, or organisation supplied by the browser.
 - Roles: `super_admin`, `instructor`, `student`.
 - New accounts must receive the `student` role by default. Instructor and super-admin privileges are granted only by an authorized administrator through a server-side operation.
@@ -42,7 +42,7 @@ Instructors must be explicitly assigned to courses before managing them. Student
 
 ## Phase 2 completion gates
 
-- [ ] Choose and document the authentication provider.
+- [x] Choose and document the authentication provider (Neon Managed Auth).
 - [ ] Configure development database credentials outside Git.
 - [ ] Apply the SQL migration to a dedicated development database.
 - [ ] Implement sign-up, sign-in, sign-out, password recovery, and session validation.
