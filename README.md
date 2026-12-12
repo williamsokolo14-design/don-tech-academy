@@ -7,15 +7,16 @@ DON TECH ACADEMY is a mobile-responsive learning management platform for technol
 ## Product areas in the repository
 
 - Public academy landing page, programme catalogue, and course pages.
-- Neon Managed Auth sign-in and registration integration, with server-side profile provisioning and role checks.
-- Super-admin, instructor, and student dashboard routes.
-- Programme/course catalogue and curriculum management.
+- Neon Managed Auth sign-in, registration, password recovery, server-side profile provisioning, and role checks.
+- Super-admin, instructor, and student dashboards, including user administration and course-scoped instructor assignments.
+- Programme/course catalogue and curriculum management, including private downloadable course resources.
 - Student enrolment requests, admin approval, lesson notes, progress tracking, and course completion.
 - Assessment authoring, attempts, objective grading, and manual review workflows.
 - Certificate issuance, PDF generation, public verification, and revocation.
 - Paystack checkout foundation with signed webhook and independent transaction verification.
-- Announcements and in-app notifications.
+- Announcements, in-app notifications with read status, and an admin payments ledger.
 - Cloudflare Stream direct-upload and signed-playback foundation, including an admin upload control.
+- Private S3-compatible resource storage with verified uploads and signed enrolment-gated downloads.
 
 ## Technology
 
@@ -32,12 +33,13 @@ DON TECH ACADEMY is a mobile-responsive learning management platform for technol
 Code and API routes have been committed for the product areas above, but the repository is **not yet production-ready**. The following are external setup and verification gates, not completed actions:
 
 - Create a dedicated Neon project/branch for this academy, enable Neon Auth, and configure the application environment variables.
-- Apply SQL migrations in numeric order using a direct, non-pooled database connection.
+- Apply SQL migrations `001` through `007` in numeric order using a direct, non-pooled database connection.
 - Configure Cloudflare Stream and test real uploads, processing, and signed playback.
+- Configure a private S3-compatible bucket, CORS, signed resource uploads/downloads, and pending-upload cleanup.
 - Configure Paystack test credentials and complete end-to-end test payments and webhook verification.
-- Generate and commit a package lockfile, then run dependency installation, lint, TypeScript checks, production build, and browser/security tests.
+- Run `npm ci`, lint, TypeScript checks, production build, and browser/security tests successfully on the latest commit. The package lockfile is committed and CI is configured.
 - Deploy to a hosting provider and configure the production domain and secrets.
-- Complete instructor ownership/permissions, operational monitoring, backups, privacy/legal policies, and production security review.
+- Complete live instructor/student authorization tests, operational monitoring, backups, privacy/legal policies, and independent production security review.
 
 No real service credentials belong in this repository. Do not reuse any DON SENTINEL database or credentials. Never commit secrets or paste them into chat.
 
