@@ -34,12 +34,16 @@ export async function GET(_request: Request, context: Context) {
   const dark = rgb(0.07, 0.07, 0.07);
   page.drawRectangle({ x: 18, y: 18, width: 806, height: 559, borderColor: gold, borderWidth: 3 });
   page.drawRectangle({ x: 28, y: 28, width: 786, height: 539, borderColor: gold, borderWidth: 0.8 });
-  page.drawText("DON TECH ACADEMY", { x: 0, y: 485, size: 25, font: titleFont, color: gold, maxWidth: 842, align: "center" });
-  page.drawText("CERTIFICATE OF COMPLETION", { x: 0, y: 420, size: 27, font: titleFont, color: dark, maxWidth: 842, align: "center" });
-  page.drawText("This is proudly presented to", { x: 0, y: 365, size: 14, font: bodyFont, color: dark, maxWidth: 842, align: "center" });
-  page.drawText(cert.student_name_snapshot, { x: 70, y: 315, size: 30, font: titleFont, color: gold, maxWidth: 702, align: "center" });
-  page.drawText("for successfully completing the course", { x: 0, y: 265, size: 14, font: bodyFont, color: dark, maxWidth: 842, align: "center" });
-  page.drawText(cert.course_title_snapshot, { x: 70, y: 225, size: 20, font: titleFont, color: dark, maxWidth: 702, align: "center" });
+  const centered = (text: string, y: number, size: number, font: typeof titleFont, color: typeof gold) => {
+    const width = font.widthOfTextAtSize(text, size);
+    page.drawText(text, { x: Math.max(40, (842 - width) / 2), y, size, font, color, maxWidth: 762 });
+  };
+  centered("DON TECH ACADEMY", 485, 25, titleFont, gold);
+  centered("CERTIFICATE OF COMPLETION", 420, 27, titleFont, dark);
+  centered("This is proudly presented to", 365, 14, bodyFont, dark);
+  centered(cert.student_name_snapshot, 315, 30, titleFont, gold);
+  centered("for successfully completing the course", 265, 14, bodyFont, dark);
+  centered(cert.course_title_snapshot, 225, 20, titleFont, dark);
   page.drawText(`Issued: ${new Date(cert.issued_at).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })}`, { x: 60, y: 135, size: 11, font: bodyFont, color: dark });
   page.drawText(`Certificate No: ${cert.certificate_number}`, { x: 60, y: 112, size: 10, font: bodyFont, color: dark });
   page.drawText("Verify this certificate:", { x: 580, y: 135, size: 10, font: bodyFont, color: dark });
