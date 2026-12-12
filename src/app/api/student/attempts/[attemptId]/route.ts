@@ -35,9 +35,9 @@ export async function GET(_request: Request, context: RouteContext) {
         assessmentId: attempt.assessment_id,
         status: attempt.status,
         attemptNumber: attempt.attempt_number,
-        startedAt: attempt.started_at,
-        expiresAt: attempt.expires_at,
-        submittedAt: attempt.submitted_at,
+        startedAt: attempt.startedAt,
+        expiresAt: attempt.expiresAt,
+        submittedAt: attempt.submittedAt,
         title: attempt.title,
         instructions: attempt.instructions,
         kind: attempt.kind
@@ -47,7 +47,7 @@ export async function GET(_request: Request, context: RouteContext) {
     });
   }
 
-  if (attempt.expires_at && new Date(attempt.expires_at).getTime() <= Date.now()) {
+  if (attempt.expiresAt && new Date(attempt.expiresAt).getTime() <= Date.now()) {
     await db.query(
       `UPDATE assessment_attempts
           SET status = 'expired', updated_at = NOW()
@@ -59,6 +59,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
   const questionsResult = await db.query(
     `SELECT q.id, q.question_type, q.prompt, q.points, q.position,
+            ans.response AS saved_response,
             COALESCE(
               json_agg(
                 json_build_object('id', o.id, 'text', o.option_text, 'position', o.position)
@@ -68,10 +69,11 @@ export async function GET(_request: Request, context: RouteContext) {
             ) AS options
        FROM assessment_questions q
        LEFT JOIN assessment_options o ON o.question_id = q.id
+       LEFT JOIN assessment_answers ans ON ans.question_id = q.id AND ans.attempt_id = $2
       WHERE q.assessment_id = $1
-      GROUP BY q.id
+      GROUP BY q.id, ans.response
       ORDER BY q.position`,
-    [attempt.assessment_id]
+    [attempt.assessment_id, attemptId]
   );
 
   return NextResponse.json({
@@ -80,8 +82,8 @@ export async function GET(_request: Request, context: RouteContext) {
       assessmentId: attempt.assessment_id,
       status: attempt.status,
       attemptNumber: attempt.attempt_number,
-      startedAt: attempt.started_at,
-      expiresAt: attempt.expires_at,
+      startedAt: attempt.startedAt,
+      expiresAt: attempt.expiresAt,
       title: attempt.title,
       instructions: attempt.instructions,
       kind: attempt.kind
