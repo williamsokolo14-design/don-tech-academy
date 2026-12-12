@@ -69,8 +69,8 @@ export async function POST(request: NextRequest) {
   );
   if (!course.rowCount) return NextResponse.json({ error: "Course not found or not assigned to you." }, { status: 403 });
   if (moduleId) {
-    const module = await db.query("SELECT id FROM course_modules WHERE id = $1 AND course_id = $2", [moduleId, courseId]);
-    if (!module.rowCount) return NextResponse.json({ error: "Selected module does not belong to this course." }, { status: 400 });
+    const moduleResult = await db.query("SELECT id FROM course_modules WHERE id = $1 AND course_id = $2", [moduleId, courseId]);
+    if (!moduleResult.rowCount) return NextResponse.json({ error: "Selected module does not belong to this course." }, { status: 400 });
   }
 
   const result = await db.query(
