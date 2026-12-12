@@ -27,7 +27,15 @@ export async function POST(_request: Request, context: Context) {
     if (!attempt) { await client.query("ROLLBACK"); return NextResponse.json({ error: "Attempt not found." }, { status: 404 }); }
     if (attempt.status !== "in_progress") { await client.query("ROLLBACK"); return NextResponse.json({ error: "This attempt has already been closed." }, { status: 409 }); }
 
-    const expired = attempt.expires_at && new Date(attempt.expires_at).getTime() <= Date.now();
+    if (attempt.expires_at && new Date(attempt.expires_at).getTime() <= Date.now()) {
+      await client.query(
+        "UPDATE assessment_attempts SET status = 'expired', updated_at = NOW() WHERE id = $1",
+        [attemptId]
+      );
+      await client.query("COMMIT");
+      return NextResponse.json({ error: "The assessment time has expired." }, { status: 410 });
+    }
+
     const grading = await client.query(
       `SELECT q.id, q.question_type, q.points, ans.id AS answer_id, ans.response,
               COALESCE(
