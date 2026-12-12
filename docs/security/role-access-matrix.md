@@ -3,27 +3,39 @@
 ## Role assignment
 
 - Public registration creates a student profile only.
-- A client request must never be able to set `role`, `is_active`, or privileged account flags.
-- Instructor promotion requires an authenticated super-admin and a server-side authorization check.
-- Super-admin assignment is a controlled owner operation; do not expose it in ordinary profile editing.
-- Every role change must record actor, target, previous role, new role, timestamp, and reason.
+- Client requests must never set `role`, `is_active`, or privileged account flags.
+- Super-admins can promote active users to instructor or student and disable/enable accounts through the protected user administration screen.
+- Super-admin promotion is not available in the user interface; initial or additional super-admin assignment is a controlled owner/database operation.
+- User role and account-status changes are written to `audit_events`.
+- The user administration API prevents an account from changing its own role or status and protects the last active super-admin.
 
 ## Resource ownership
 
 - Students can read and update only their own profile and learning progress.
 - Students can read course content only when the course is published and they have an active or completed enrolment, except explicitly published preview lessons.
-- Instructors can create and edit content only for courses present in `course_instructors`.
-- Instructors cannot assign themselves to courses, alter enrolments, grant roles, or view unrelated student records.
-- Super-admins can administer platform resources. Sensitive actions must be audited.
+- Instructors can manage course modules, lessons, publication status, and assessments only for courses present in `course_instructors`.
+- Super-admins assign and remove instructors from courses through the course administration screen.
+- Instructors cannot assign themselves to courses, alter enrolments, grant roles, or manage unrelated courses.
+- Super-admins can administer platform resources. Sensitive actions should be audited.
 
-## Input and session requirements
+## Implemented server controls
 
-- Validate all request bodies on the server; reject unknown privileged fields.
-- Treat email addresses as identifiers only after provider verification.
-- Use secure, HTTP-only, same-site cookies when supported by the selected auth provider.
-- Rotate/revoke sessions on password reset, account disablement, and security-sensitive changes.
-- Apply rate limits to authentication, password recovery, invitation, and payment endpoints.
-- Never log passwords, access tokens, session cookies, payment secrets, or full payment card data.
+- `authorizeApi` validates the authenticated profile and allowed role.
+- `authorizeCourseApi` adds a course-assignment check for instructor operations.
+- Course curriculum endpoints check course assignment before allowing instructors to create modules or lessons.
+- User administration endpoints are super-admin-only and reject self-modification.
+- Student progress and enrolment APIs bind records to the authenticated profile ID.
+- Payment activation is based on verified Paystack server-side transaction data, not the browser redirect.
+
+## Remaining security work before production
+
+- Apply migrations and verify every audit write against the live schema.
+- Add rate limiting to authentication, password recovery, upload initialization, and payment endpoints.
+- Add CSRF/origin protections appropriate to the auth/session model and verify cookie settings.
+- Add automated authorization tests for every route and role combination.
+- Review session revocation behavior when an account is disabled.
+- Validate upload size/type, Cloudflare processing status, and ownership before lesson publication.
+- Conduct a full OWASP review, dependency audit, penetration test, backup/restore test, and privacy review.
 
 ## Minimum authorization tests
 
@@ -34,3 +46,4 @@
 5. Student cannot activate an enrolment by editing a request or browser state.
 6. Instructor cannot promote an account or grant themselves super-admin.
 7. Disabled accounts are denied even when a valid session remains.
+8. The last active super-admin cannot be demoted or disabled.
