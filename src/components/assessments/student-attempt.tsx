@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
@@ -9,6 +10,7 @@ type Question = { id: string; question_type: string; prompt: string; points: str
 type AttemptData = { id: string; status: string; expiresAt: string | null; title: string; instructions: string };
 
 export function StudentAttempt({ attemptId }: { attemptId: string }) {
+  const router = useRouter();
   const [attempt, setAttempt] = useState<AttemptData | null>(null);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
@@ -56,7 +58,7 @@ export function StudentAttempt({ attemptId }: { attemptId: string }) {
       const response = await fetch(`/api/student/attempts/${attemptId}/submit`, { method: "POST" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Submission failed.");
-      window.location.href = `/student/assessments/${attemptId}/result`;
+      router.push(`/student/assessments/${attemptId}/result`);
     } catch (e) { setError(e instanceof Error ? e.message : "Submission failed."); }
     finally { setBusy(false); }
   }
