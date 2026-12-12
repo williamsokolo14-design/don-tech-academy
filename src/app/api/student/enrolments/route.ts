@@ -36,8 +36,11 @@ export async function POST(request: NextRequest) {
   if (typeof courseId !== "string" || !/^[0-9a-f-]{36}$/i.test(courseId)) {
     return NextResponse.json({ error: "A valid course ID is required." }, { status: 400 });
   }
-  const course = await db.query("SELECT id FROM courses WHERE id = $1 AND status = 'published'", [courseId]);
+  const course = await db.query("SELECT id, price_kobo FROM courses WHERE id = $1 AND status = 'published'", [courseId]);
   if (!course.rowCount) return NextResponse.json({ error: "Published course not found." }, { status: 404 });
+  if (Number(course.rows[0].price_kobo) > 0) {
+    return NextResponse.json({ error: "This course requires payment. Use the Pay and enrol checkout." }, { status: 402 });
+  }
   try {
     const result = await db.query(
       `INSERT INTO enrolments (student_id, course_id, status)
