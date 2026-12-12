@@ -42,7 +42,7 @@ This document separates committed application code from integrations that still 
 
 ## Known technical limitations to close
 
-- The repository does not currently include a committed package lockfile; dependency resolution must be made reproducible before release.
+- A committed npm package lockfile is now present and CI uses `npm ci`; keep it synchronized whenever dependencies change.
 - The GitHub Actions workflow has been added, but its latest run must pass before the codebase is considered validated.
 - Cloudflare direct upload currently uses the standard form upload flow; resumable TUS upload for very large files is not implemented.
 - Course resource storage supports files up to 50 MB; abandoned pending uploads need a scheduled cleanup process.
