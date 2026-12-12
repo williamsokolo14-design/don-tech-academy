@@ -47,12 +47,12 @@ export async function POST(request: NextRequest, context: Context) {
   const prompt = typeof input.prompt === "string" ? input.prompt.trim() : "";
   const explanation = typeof input.explanation === "string" ? input.explanation.trim() : "";
   const points = input.points === undefined ? 1 : Number(input.points);
-  const position = input.position === undefined ? 0 : Number(input.position);
+  const position = input.position === undefined || input.position === "" ? null : Number(input.position);
   const options = Array.isArray(input.options) ? input.options as unknown[] : [];
   if (!["single_choice", "multiple_choice", "true_false", "short_answer", "essay"].includes(String(type)) ||
       prompt.length < 1 || prompt.length > 10000 || explanation.length > 5000 ||
       !Number.isFinite(points) || points <= 0 || points > 10000 ||
-      !Number.isInteger(position) || position < 0 || options.length > 20) {
+      (position !== null && (!Number.isInteger(position) || position < 0)) || options.length > 20) {
     return NextResponse.json({ error: "Question details are invalid." }, { status: 400 });
   }
   const objective = ["single_choice", "multiple_choice", "true_false"].includes(String(type));
@@ -102,7 +102,7 @@ export async function POST(request: NextRequest, context: Context) {
     }
     const inserted = await client.query(
       `INSERT INTO assessment_questions (assessment_id, question_type, prompt, points, explanation, position)
-       VALUES ($1,$2,$3,$4,$5,$6)
+       VALUES ($1,$2,$3,$4,$5,COALESCE($6::integer, (SELECT COALESCE(MAX(position) + 1, 0) FROM assessment_questions WHERE assessment_id = $1)))
        RETURNING id, assessment_id, question_type, prompt, points, explanation, position`,
       [assessmentId, type, prompt, points, explanation, position]
     );
