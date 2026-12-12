@@ -17,7 +17,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
   const attemptResult = await db.query(
     `SELECT at.id, at.assessment_id, at.status, at.attempt_number,
-            at.started_at, at.expires_at, at.submitted_at,
+            at.started_at AS "startedAt", at.expires_at AS "expiresAt", at.submitted_at AS "submittedAt",
             a.title, a.instructions, a.kind, a.pass_mark
        FROM assessment_attempts at
        JOIN assessments a ON a.id = at.assessment_id
