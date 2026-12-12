@@ -43,7 +43,7 @@ This document separates committed application code from integrations that still 
 ## Known technical limitations to close
 
 - A committed npm package lockfile is now present and CI uses `npm ci`; keep it synchronized whenever dependencies change.
-- The GitHub Actions workflow has been added, but its latest run must pass before the codebase is considered validated.
+- The latest main commit has passed GitHub Actions dependency installation (`npm ci`), lint, TypeScript checking, and production build. Re-run these checks after any subsequent code changes.
 - Cloudflare direct upload currently uses the standard form upload flow; resumable TUS upload for very large files is not implemented.
 - Course resource storage supports files up to 50 MB; abandoned pending uploads need a scheduled cleanup process.
 - Video transfer completion does not guarantee Cloudflare processing completion. The admin workflow must verify processing before publishing a lesson.
