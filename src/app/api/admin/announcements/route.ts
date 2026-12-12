@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const audienceRole = audience === "all" ? null : audience === "students" ? "student" : "instructor";
     const result = await client.query(
       `INSERT INTO notifications (recipient_id, title, body, category, href)
-       SELECT id, $1, $2, 'announcement', '/announcements'
+       SELECT id, $1, LEFT($2, 4000), 'announcement', '/announcements'
          FROM profiles
         WHERE is_active = TRUE
           AND ($3::academy_role IS NULL OR role = $3::academy_role)
