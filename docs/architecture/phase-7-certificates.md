@@ -9,6 +9,8 @@
 - Server-generated PDF certificate using `pdf-lib`.
 - Public verification page and API.
 - Public verification distinguishes valid, revoked and unknown certificate records.
+- Super-admin certificate revocation requires a reason and is recorded in the audit_events table.
+- Certificate issuance is also recorded in audit_events.
 - Certificate PDF access is restricted to its owner or a super administrator.
 - Duplicate issuance for the same enrolment is rejected.
 
@@ -19,7 +21,7 @@
 - Verification codes are generated server-side using Node cryptographic randomness.
 - Public verification exposes only the certificate holder, course, number, issue date and validity status.
 - PDF downloads are private/no-store and require the certificate owner or super-admin session.
-- Revocation columns exist in the database; a controlled revocation UI/API is not implemented yet.
+- Revocation is a privileged super-admin action; revoked certificates cannot be downloaded as PDFs and public verification reports them as revoked.
 
 ## Migration and dependency
 - Apply `docs/database/004_certificates.sql` after migrations 001, 002 and 003.
