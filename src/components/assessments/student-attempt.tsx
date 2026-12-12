@@ -20,7 +20,8 @@ export function StudentAttempt({ attemptId }: { attemptId: string }) {
     const response = await fetch(`/api/student/attempts/${attemptId}`);
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Unable to open this attempt.");
-    setAttempt(data.attempt); setQuestions(data.questions || []);\n    setAnswers(Object.fromEntries((data.questions || []).filter((q: Question) => q.saved_response !== null && q.saved_response !== undefined).map((q: Question) => [q.id, q.saved_response])));
+    setAttempt(data.attempt); setQuestions(data.questions || []);
+    setAnswers(Object.fromEntries((data.questions || []).filter((q: Question) => q.saved_response !== null && q.saved_response !== undefined).map((q: Question) => [q.id, q.saved_response])));
   }, [attemptId]);
 
   useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
