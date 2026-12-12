@@ -6,6 +6,18 @@ export const runtime = "nodejs";
 
 type Context = { params: Promise<{ moduleId: string }> };
 
+export async function GET(_request: NextRequest, context: Context) {
+  const access = await authorizeApi(["super_admin"]);
+  if (access.response) return access.response;
+  const { moduleId } = await context.params;
+  const result = await db.query(
+    `SELECT id, module_id, title, summary, duration_seconds, is_preview, position, status
+       FROM lessons WHERE module_id = $1 ORDER BY position ASC`,
+    [moduleId]
+  );
+  return NextResponse.json({ lessons: result.rows });
+}
+
 export async function POST(request: NextRequest, context: Context) {
   const access = await authorizeApi(["super_admin"]);
   if (access.response) return access.response;
