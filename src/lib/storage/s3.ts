@@ -40,8 +40,7 @@ export async function createResourceUploadUrl(input: {
   const command = new PutObjectCommand({
     Bucket: bucket,
     Key: input.objectKey,
-    ContentType: input.contentType,
-    ServerSideEncryption: "AES256"
+    ContentType: input.contentType
   });
   const uploadUrl = await getSignedUrl(getClient(), command, { expiresIn: 900 });
   return { uploadUrl, headers: { "Content-Type": input.contentType } };
