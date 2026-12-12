@@ -19,10 +19,10 @@ export async function POST(request: NextRequest, context: Context) {
   const summary = typeof input.summary === "string" ? input.summary.trim() : "";
   const content = typeof input.contentMarkdown === "string" ? input.contentMarkdown : "";
   const videoAssetId = typeof input.videoAssetId === "string" ? input.videoAssetId.trim() : null;
-  const duration = Number.isInteger(input.durationSeconds) ? Number(input.durationSeconds) : null;
-  const position = Number.isInteger(input.position) ? Number(input.position) : 0;
-  const isPreview = input.isPreview === true;
-  if (title.length < 2 || title.length > 160 || summary.length > 1000 || content.length > 50000 || (duration !== null && duration < 0) || position < 0 || (videoAssetId && videoAssetId.length > 255)) {
+  const duration = input.durationSeconds !== undefined && input.durationSeconds !== "" ? Number(input.durationSeconds) : null;
+  const position = input.position !== undefined && input.position !== "" ? Number(input.position) : 0;
+  const isPreview = input.isPreview === true || input.isPreview === "true";
+  if (title.length < 2 || title.length > 160 || summary.length > 1000 || content.length > 50000 || (duration !== null && (!Number.isInteger(duration) || duration < 0)) || !Number.isInteger(position) || position < 0 || (videoAssetId && videoAssetId.length > 255)) {
     return NextResponse.json({ error: "Lesson details are invalid or exceed allowed limits." }, { status: 400 });
   }
   const module = await db.query("SELECT id FROM course_modules WHERE id = $1", [moduleId]);
