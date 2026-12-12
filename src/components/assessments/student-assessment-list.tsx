@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
 type Assessment = { id: string; title: string; instructions: string; kind: string; duration_minutes: number | null; attempts_allowed: number; attempts_used: number; active_attempts: number; question_count: number; total_points: number; course_title: string };
 
 export function StudentAssessmentList() {
+  const router = useRouter();
   const [items, setItems] = useState<Assessment[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState("");
@@ -24,7 +26,7 @@ export function StudentAssessmentList() {
       const response = await fetch(`/api/student/assessments/${id}/attempts`, { method: "POST" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not start assessment.");
-      window.location.href = `/student/assessments/${data.attempt.id}`;
+      router.push(`/student/assessments/${data.attempt.id}`);
     } catch (e) { setError(e instanceof Error ? e.message : "Request failed."); }
     finally { setBusy(""); }
   }
