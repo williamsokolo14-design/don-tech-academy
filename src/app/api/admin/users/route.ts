@@ -63,8 +63,8 @@ export async function PATCH(request: NextRequest) {
       }
     }
 
-    const nextRole = role === undefined ? target.role : role;
-    const nextActive = isActive === undefined ? target.is_active : isActive;
+    const nextRole: string = role === undefined ? String(target.role) : String(role);
+    const nextActive: boolean = isActive === undefined ? Boolean(target.is_active) : isActive as boolean;
     const updated = await client.query(
       `UPDATE profiles SET role = $1, is_active = $2, updated_at = NOW()
         WHERE id = $3
