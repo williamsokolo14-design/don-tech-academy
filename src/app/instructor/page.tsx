@@ -9,7 +9,7 @@ export default async function instructorDashboardPage() {
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
           <Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link>
-          <SignOutButton />
+          <div className="flex items-center gap-4"><Link href="/announcements" className="text-xs text-white/50">Announcements</Link><Link href="/notifications" className="text-xs text-white/50">Notifications</Link><SignOutButton /></div>
         </header>
         <section className="mt-14">
           <p className="text-xs font-bold tracking-[0.2em] text-[#d6ad55]">INSTRUCTOR PORTAL</p>
