@@ -41,8 +41,8 @@ export async function POST(request: NextRequest, context: Context) {
   if (title.length < 2 || title.length > 160 || summary.length > 1000 || content.length > 50000 || (duration !== null && (!Number.isInteger(duration) || duration < 0)) || !Number.isInteger(position) || position < 0 || (videoAssetId && videoAssetId.length > 255)) {
     return NextResponse.json({ error: "Lesson details are invalid or exceed allowed limits." }, { status: 400 });
   }
-  const module = await db.query("SELECT id FROM course_modules WHERE id = $1", [moduleId]);
-  if (!module.rowCount) return NextResponse.json({ error: "Module not found." }, { status: 404 });
+  const moduleResult = await db.query("SELECT id FROM course_modules WHERE id = $1", [moduleId]);
+  if (!moduleResult.rowCount) return NextResponse.json({ error: "Module not found." }, { status: 404 });
   try {
     const result = await db.query(
       `INSERT INTO lessons (module_id, title, summary, content_markdown, video_asset_id, duration_seconds, is_preview, position, status)
