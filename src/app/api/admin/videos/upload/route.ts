@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { authorizeApi } from "@/lib/auth/api-authorization";
+import { authorizeCourseApi } from "@/lib/auth/api-authorization";
 import { createStreamDirectUpload } from "@/lib/video/cloudflare-stream";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
-  const access = await authorizeApi(["super_admin"]);
-  if (access.response) return access.response;
-
   let body: unknown;
   try {
     body = await request.json();
@@ -16,11 +13,13 @@ export async function POST(request: NextRequest) {
   }
 
   const input = body as Record<string, unknown>;
+  const courseId = typeof input.courseId === "string" ? input.courseId : "";
   const name = typeof input.name === "string" ? input.name.trim() : "";
   const maxDurationSeconds =
     input.maxDurationSeconds === undefined ? 7200 : Number(input.maxDurationSeconds);
 
   if (
+    !/^[0-9a-f-]{36}$/i.test(courseId) ||
     name.length < 2 ||
     name.length > 200 ||
     !Number.isInteger(maxDurationSeconds) ||
@@ -32,6 +31,9 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
+
+  const access = await authorizeCourseApi(courseId);
+  if (access.response) return access.response;
 
   try {
     const upload = await createStreamDirectUpload({ name, maxDurationSeconds });
