@@ -21,6 +21,7 @@ This document separates committed application code from integrations that still 
 - Neon project/branch creation, Neon Auth configuration, database migrations, connection pooling, and registration/session behavior.
 - Initial super-admin provisioning in the academy database.
 - Cloudflare API token, upload, processing, signed playback, and large-file/resumable upload behavior.
+- S3-compatible bucket, CORS, signed upload/download, and lifecycle cleanup for pending resource uploads.
 - Paystack test-mode checkout, webhook delivery, idempotency, reconciliation, and refunds.
 - Real email delivery, SMS/push notifications, and notification queueing.
 - Deployment, production domain, TLS, secret management, backups, restore, monitoring, and alerting.
@@ -30,7 +31,7 @@ This document separates committed application code from integrations that still 
 
 1. Create a dedicated Neon project/branch for DON TECH ACADEMY. Do not reuse DON SENTINEL infrastructure.
 2. Enable Neon Managed Auth and configure the environment variables listed in `.env.example`.
-3. Apply SQL migrations `001` through `006` to a disposable development branch using a direct connection. Verify every migration and test backup/restore.
+3. Apply SQL migrations `001` through `007` to a disposable development branch using a direct connection. Verify every migration and test backup/restore.
 4. Register the owner account, verify the account, and promote it using the controlled process in `initial-super-admin.md`.
 5. Sign in as each role and test the role/ownership matrix in `../security/role-access-matrix.md`.
 6. Configure Cloudflare Stream and complete upload, processing, signed playback, access-denial, and expiry tests.
@@ -44,6 +45,7 @@ This document separates committed application code from integrations that still 
 - The repository does not currently include a committed package lockfile; dependency resolution must be made reproducible before release.
 - The GitHub Actions workflow has been added, but its latest run must pass before the codebase is considered validated.
 - Cloudflare direct upload currently uses the standard form upload flow; resumable TUS upload for very large files is not implemented.
+- Course resource storage supports files up to 50 MB; abandoned pending uploads need a scheduled cleanup process.
 - Video transfer completion does not guarantee Cloudflare processing completion. The admin workflow must verify processing before publishing a lesson.
 - Learner progress is currently client-reported and is not proof of video watch time.
 - Notification fan-out is synchronous; move high-volume delivery to a background queue before scale.
