@@ -21,7 +21,7 @@ export function StudentDashboard({ fullName }: { fullName: string }) {
     setEnrolments(ed.enrolments); setCourses(cd.courses);
   }, []);
 
-  useEffect(() => { load().catch(e => setError(e.message)).finally(() => setLoading(false)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)).finally(() => setLoading(false)); }, [load]);
 
   async function payForCourse(courseId: string) {
     setBusyId(courseId); setError("");
@@ -32,7 +32,7 @@ export function StudentDashboard({ fullName }: { fullName: string }) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not start payment.");
-      window.location.href = data.authorizationUrl;
+      window.location.assign(data.authorizationUrl);
     } catch (e) { setError(e instanceof Error ? e.message : "Payment initialization failed."); }
     finally { setBusyId(""); }
   }
