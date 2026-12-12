@@ -11,12 +11,14 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
     setError("");
+    setNotice("");
     try {
       const result = await authClient.signUp.email({ name, email, password });
       if (result.error) {
@@ -24,6 +26,10 @@ export default function RegisterPage() {
         return;
       }
       const provision = await fetch("/api/profile/provision", { method: "POST" });
+      if (provision.status === 401) {
+        setNotice("Your account has been created. Check your email for verification instructions, then sign in to finish setting up your learner profile.");
+        return;
+      }
       if (!provision.ok) {
         setError("Your account was created, but your learner profile could not be prepared. Please sign in again or contact the academy.");
         return;
@@ -55,6 +61,7 @@ export default function RegisterPage() {
             <span className="mt-1 block text-xs text-white/35">Use at least 8 characters.</span>
           </label>
           {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+          {notice && <p role="status" className="text-sm leading-6 text-emerald-300">{notice}</p>}
           <button disabled={busy} className="w-full rounded-xl bg-[#d6ad55] px-5 py-3 font-bold text-black disabled:opacity-60">{busy ? "Creating account…" : "Create student account"}</button>
         </form>
         <p className="mt-6 text-center text-sm text-white/50">Already registered? <Link className="text-[#d6ad55] hover:underline" href="/login">Sign in</Link></p>
