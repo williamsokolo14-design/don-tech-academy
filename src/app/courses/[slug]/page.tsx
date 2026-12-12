@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
+import { getCurrentProfile } from "@/lib/auth/authorization";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,10 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
   );
   const course = result.rows[0];
   if (!course) notFound();
+
+  const profile = await getCurrentProfile();
+  const enrolmentResult = profile ? await db.query("SELECT status FROM enrolments WHERE student_id = $1 AND course_id = $2 LIMIT 1", [profile.id, course.id]) : { rows: [] as { status: string }[] };
+  const hasAccess = enrolmentResult.rows[0]?.status === "active" || enrolmentResult.rows[0]?.status === "completed";
 
   const [moduleResult, lessonResult] = await Promise.all([
     db.query<ModuleRow>(
@@ -49,7 +54,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
           <h2 className="text-2xl font-bold">Course curriculum</h2>
           {moduleResult.rows.length === 0 ? <p className="mt-5 text-sm text-white/45">The curriculum is being prepared.</p> : <div className="mt-5 space-y-4">{moduleResult.rows.map(module => {
             const lessons = lessonResult.rows.filter(lesson => lesson.module_id === module.id);
-            return <article key={module.id} className="rounded-2xl border border-white/10 bg-[#111] p-6"><h3 className="font-bold">{module.position + 1}. {module.title}</h3>{module.description && <p className="mt-2 text-sm text-white/45">{module.description}</p>}<ul className="mt-4 space-y-3">{lessons.map(lesson => <li key={lesson.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-3 text-sm"><Link href={lesson.is_preview ? `/learn/${course.slug}/${lesson.id}` : "/login"} className="hover:text-[#d6ad55]">{lesson.title}{lesson.is_preview && <span className="ml-2 text-[10px] text-[#d6ad55]">PREVIEW</span>}</Link><span className="text-xs text-white/35">{lesson.duration_seconds ? Math.ceil(lesson.duration_seconds / 60) + " min" : "Lesson"}</span></li>)}{lessons.length === 0 && <li className="text-xs text-white/35">Lessons will be published here.</li>}</ul></article>;
+            return <article key={module.id} className="rounded-2xl border border-white/10 bg-[#111] p-6"><h3 className="font-bold">{module.position + 1}. {module.title}</h3>{module.description && <p className="mt-2 text-sm text-white/45">{module.description}</p>}<ul className="mt-4 space-y-3">{lessons.map(lesson => <li key={lesson.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-3 text-sm">{lesson.is_preview || hasAccess ? <Link href={`/learn/${course.slug}/${lesson.id}`} className="hover:text-[#d6ad55]">{lesson.title}{lesson.is_preview && <span className="ml-2 text-[10px] text-[#d6ad55]">PREVIEW</span>}</Link> : <span>{lesson.title}<span className="ml-2 text-[10px] text-white/30">ENROLMENT REQUIRED</span></span>}<span className="text-xs text-white/35">{lesson.duration_seconds ? Math.ceil(lesson.duration_seconds / 60) + " min" : "Lesson"}</span></li>)}{lessons.length === 0 && <li className="text-xs text-white/35">Lessons will be published here.</li>}</ul></article>;
           })}</div>}
         </section>
         <div className="mt-12 rounded-2xl border border-[#d6ad55]/20 bg-[#d6ad55]/5 p-6"><h2 className="text-lg font-bold">Ready to start learning?</h2><p className="mt-2 text-sm text-white/50">Student enrolment and payment checkout will be enabled in a later milestone.</p><Link href="/register" className="mt-5 inline-flex rounded-full bg-[#d6ad55] px-5 py-3 text-xs font-bold text-black">Create learner account</Link></div>
