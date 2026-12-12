@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
   try {
     await client.query("BEGIN");
     const paymentResult = await client.query(
-      "SELECT * FROM payments WHERE reference = $1 FOR UPDATE",
+      "SELECT pay.*, prof.email AS student_email FROM payments pay JOIN profiles prof ON prof.id = pay.student_id WHERE pay.reference = $1 FOR UPDATE OF pay",
       [reference]
     );
     const payment = paymentResult.rows[0];
@@ -56,9 +56,13 @@ export async function POST(request: NextRequest) {
     const amount = Number(verified.amount);
     const currency = String(verified.currency || "");
     const meta = verified.metadata as Record<string, unknown> | undefined;
+    const customer = verified.customer as Record<string, unknown> | undefined;
     if (amount !== Number(payment.amount_kobo) || currency !== payment.currency ||
         String(verified.reference) !== payment.reference ||
-        (meta?.payment_id && String(meta.payment_id) !== payment.id)) {
+        String(meta?.payment_id ?? "") !== payment.id ||
+        String(meta?.course_id ?? "") !== payment.course_id ||
+        String(meta?.enrolment_id ?? "") !== payment.enrolment_id ||
+        String(customer?.email ?? "").toLowerCase() !== String(payment.student_email).toLowerCase()) {
       await client.query("ROLLBACK");
       return NextResponse.json({ error: "Verified transaction does not match the academy payment record." }, { status: 409 });
     }
