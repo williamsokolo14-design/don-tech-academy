@@ -8,7 +8,7 @@ export async function GET() {
   const access = await authorizeApi(["student"]);
   if (access.response) return access.response;
   const result = await db.query(
-    `SELECT c.id, c.title, c.slug, c.summary, p.title AS programme_title
+    `SELECT c.id, c.title, c.slug, c.summary, c.price_kobo, c.currency, p.title AS programme_title
        FROM courses c
        LEFT JOIN programmes p ON p.id = c.programme_id
       WHERE c.status = 'published'
