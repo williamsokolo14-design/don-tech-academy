@@ -38,6 +38,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add package-lock.json
             git commit -m "Add reproducible npm dependency lockfile"
+            git pull --rebase origin main
             git push
           else
             echo "No lockfile change to commit."
