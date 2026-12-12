@@ -1,0 +1,31 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { SignOutButton } from "@/components/auth/sign-out-button";
+
+type Enrolment = { id: string; student_name: string; student_email: string; course_title: string; created_at: string };
+
+export function EnrolmentReview() {
+  const [items, setItems] = useState<Enrolment[]>([]);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState("");
+  const load = useCallback(async () => {
+    const response = await fetch("/api/admin/enrolments");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Unable to load requests.");
+    setItems(data.enrolments);
+  }, []);
+  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  async function review(id: string, status: "active" | "cancelled") {
+    setBusy(id); setError("");
+    try {
+      const response = await fetch(`/api/admin/enrolments/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Review failed.");
+      await load();
+    } catch (e) { setError(e instanceof Error ? e.message : "Request failed."); }
+    finally { setBusy(""); }
+  }
+  return <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-5xl"><header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex gap-4"><Link href="/admin" className="text-xs text-white/50">Dashboard</Link><SignOutButton /></div></header><p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">ENROLMENT MANAGEMENT</p><h1 className="mt-3 text-4xl font-black">Pending requests</h1>{error && <p role="alert" className="mt-6 text-sm text-red-300">{error}</p>}<div className="mt-8 space-y-4">{items.map(item => <article key={item.id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#111] p-6"><div><h2 className="font-bold">{item.student_name}</h2><p className="mt-1 text-xs text-white/45">{item.student_email}</p><p className="mt-2 text-sm text-[#d6ad55]">{item.course_title}</p><p className="mt-1 text-[10px] text-white/35">Requested {new Date(item.created_at).toLocaleString()}</p></div><div className="flex gap-2"><button disabled={busy === item.id} onClick={() => review(item.id, "active")} className="rounded-full bg-[#d6ad55] px-4 py-2 text-xs font-bold text-black disabled:opacity-50">Approve access</button><button disabled={busy === item.id} onClick={() => review(item.id, "cancelled")} className="rounded-full border border-white/15 px-4 py-2 text-xs disabled:opacity-50">Decline</button></div></article>)}{items.length === 0 && <p className="rounded-xl border border-white/10 bg-[#111] p-6 text-sm text-white/45">There are no pending enrolment requests.</p>}</div></div></main>;
+}
