@@ -31,7 +31,7 @@ export function PaymentCallback({ reference }: { reference: string }) {
     } finally { setBusy(false); }
   }, [reference]);
 
-  useEffect(() => { check(); }, [check]);
+  useEffect(() => { void Promise.resolve().then(check); }, [check]);
 
   return <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-3xl">
     <header className="flex items-center justify-between border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><SignOutButton /></header>
