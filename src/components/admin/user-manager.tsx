@@ -17,7 +17,7 @@ export function UserManager() {
     setUsers(data.users);
   }, []);
 
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
 
   async function updateUser(user: User, changes: { role?: "student" | "instructor"; isActive?: boolean }) {
     setBusyId(user.id); setError(""); setNotice("");
