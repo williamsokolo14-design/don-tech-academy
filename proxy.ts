@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth/server";
 
 export default auth.middleware({
   loginUrl: "/login",
-  publicRoutes: ["/", "/programmes"]
+  publicRoutes: ["/", "/programmes", "/login", "/register", "/api/auth/*"]
 });
 
 export const config = {
