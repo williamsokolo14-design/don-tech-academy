@@ -7,7 +7,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 type Module = { id: string; title: string; description: string; position: number };
 type Lesson = { id: string; title: string; summary: string; position: number; status: string; duration_seconds: number | null; is_preview: boolean };
 
-export function CurriculumManager({ courseId, courseTitle }: { courseId: string; courseTitle: string }) {
+export function CurriculumManager({ courseId, courseTitle, basePath = "/admin" }: { courseId: string; courseTitle: string; basePath?: "/admin" | "/instructor" }) {
   const [modules, setModules] = useState<Module[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [error, setError] = useState("");
@@ -108,7 +108,7 @@ export function CurriculumManager({ courseId, courseTitle }: { courseId: string;
 
   return (
     <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-5xl">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><Link href="/admin/catalog" className="text-xs text-white/50">Catalogue</Link><SignOutButton /></div></header>
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><Link href={basePath === "/admin" ? "/admin/catalog" : "/instructor/courses"} className="text-xs text-white/50">{basePath === "/admin" ? "Catalogue" : "Assigned courses"}</Link><SignOutButton /></div></header>
       <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">CURRICULUM EDITOR</p><h1 className="mt-3 text-4xl font-black">{courseTitle}</h1>
       {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
       <div className="mt-10 grid gap-6 md:grid-cols-2">
