@@ -23,6 +23,11 @@ export default function RegisterPage() {
         setError(result.error.message || "Unable to create your account.");
         return;
       }
+      const provision = await fetch("/api/profile/provision", { method: "POST" });
+      if (!provision.ok) {
+        setError("Your account was created, but your learner profile could not be prepared. Please sign in again or contact the academy.");
+        return;
+      }
       router.push("/dashboard");
       router.refresh();
     } catch {
