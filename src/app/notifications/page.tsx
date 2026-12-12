@@ -40,6 +40,7 @@ export default async function NotificationsPage() {
                 <span className="text-[10px] uppercase tracking-wider text-[#d6ad55]">{item.read_at ? "Read" : "New"}</span>
               </div>
               <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-white/65">{item.body}</p>
+              {item.category === "announcement" && <Link href="/announcements" className="mt-4 inline-block text-xs font-semibold text-[#d6ad55]">Read announcement →</Link>}
               <p className="mt-3 text-[11px] text-white/35">{new Date(item.created_at).toLocaleString("en-NG")}</p>
             </article>
           ))}</div>}
