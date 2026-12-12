@@ -66,7 +66,7 @@ export async function POST(request: NextRequest, context: Context) {
   if (objective && (normalized.length < 2 || normalized.some(o => !o.text || o.text.length > 2000))) {
     return NextResponse.json({ error: "Objective questions require at least two valid options." }, { status: 400 });
   }
-  const correctCount = normalized.filter(o => o.correct).length;
+  if (type === "true_false" && normalized.length !== 2) {\n    return NextResponse.json({ error: "True/false questions must have exactly two options." }, { status: 400 });\n  }\n  const correctCount = normalized.filter(o => o.correct).length;
   if ((type === "single_choice" || type === "true_false") && correctCount !== 1) {
     return NextResponse.json({ error: "Select exactly one correct option." }, { status: 400 });
   }
