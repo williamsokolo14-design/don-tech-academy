@@ -29,8 +29,8 @@ export async function POST(request: NextRequest, context: Context) {
   const input = body as Record<string, unknown>;
   const title = typeof input.title === "string" ? input.title.trim() : "";
   const description = typeof input.description === "string" ? input.description.trim() : "";
-  const position = Number.isInteger(input.position) ? Number(input.position) : 0;
-  if (title.length < 2 || title.length > 160 || description.length > 3000 || position < 0) {
+  const position = input.position !== undefined && input.position !== "" ? Number(input.position) : 0;
+  if (title.length < 2 || title.length > 160 || description.length > 3000 || !Number.isInteger(position) || position < 0) {
     return NextResponse.json({ error: "Provide a valid module title, description, and position." }, { status: 400 });
   }
   const course = await db.query("SELECT id FROM courses WHERE id = $1", [courseId]);
