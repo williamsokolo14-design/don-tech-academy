@@ -1,24 +1,36 @@
 # Phase 6 — Assessments and examinations
 
-## Scope committed
-- PostgreSQL schema for quizzes, exams, assignments, questions, answer options, attempts and responses.
-- Assessment settings include publication state, course/module scope, duration, attempt limit, pass mark and availability window.
+## Implemented in the repository
+- PostgreSQL migration for quizzes, exams, assignments, questions, answer options, attempts and answer records.
+- Assessment authoring workspace for super admins and instructors.
+- Instructors are restricted to courses assigned through `course_instructors`.
+- Course/module association, assessment publication, duration, attempt limits and pass marks.
 - Objective question types: single choice, multiple choice and true/false.
-- Written question types: short answer and essay, designed for manual review.
-- Attempt records include server-owned timestamps, expiry, status and grading fields.
+- Written question types: short answer and essay.
+- Student assessment catalogue, attempt start/resume, question display and answer saving.
+- Server-side attempt ownership, enrolment, publication-window, attempt-count and expiry checks.
+- Server-side automatic grading for objective questions.
+- Written-answer review queue and manual grading interface for authorized instructors/super admins.
+- Private student result view; final pass/fail is set after all written answers are reviewed.
 
-## Security requirements
+## Security controls in code
 - Students must have an active or completed enrolment in the assessment's course before starting.
-- Only published assessments within their availability window may be attempted.
-- Attempt limits and expiry are enforced by trusted server code, never by browser values.
-- Correct-option flags and grading explanations must never be returned in pre-submission student payloads.
-- Submitted attempts and their answers must become immutable to the student.
-- Super admins may manage all assessments. Instructors may manage only courses explicitly assigned through `course_instructors`.
-- Never trust a client-submitted score, pass flag, attempt number, role, start time or expiry.
-- Objective grading is server-side. Written responses remain pending review until an authorized instructor or super admin grades them.
+- Correct-option flags are omitted from student-facing question payloads.
+- Client-submitted scores, pass flags, attempt numbers, role, start time and expiry are not trusted.
+- Attempt creation is serialized against the assessment row to reduce concurrent attempt-limit races.
+- Student answer writes lock the attempt and reject closed/expired attempts.
+- Submitted attempts cannot be edited by students.
+- Instructors can only author/review assessments for courses assigned to them.
+- Written grading validates awarded points against the question's maximum and records the reviewer.
 
 ## Migration
-Apply `docs/database/003_assessments.sql` after migrations 001 and 002 on the academy's dedicated PostgreSQL database. The migration has not been applied to a live database in this project.
+Apply `docs/database/003_assessments.sql` after migrations 001 and 002 on the academy's dedicated PostgreSQL database. This migration has not been applied to a live database in this project.
 
-## Not yet complete or verified
-This commit establishes the database foundation only. Assessment authoring screens, student test-taking UI, attempt/submission APIs, automatic grading, manual review, timed-session enforcement, and automated tests remain to be implemented and verified. No claim is made that assessments are live.
+## Remaining work / verification boundary
+- No dependency installation, typecheck, lint, production build, browser test, or database integration test has been run.
+- No live database is connected and no migration has been applied.
+- The current student timer displays the server expiry time but does not automatically submit at zero; the server rejects writes/submissions after expiry and marks the attempt expired.
+- Timed-out attempts are marked expired; an automatic finalization/grading workflow for saved answers on expiry remains outstanding.
+- Assessment editing/deletion after creation, scheduled availability controls in the authoring UI, question reordering, and richer assignment upload workflows remain outstanding.
+- Automated test coverage, audit-event integration for grading, and operational rate limiting remain outstanding.
+- Do not treat this feature as production-verified until the database migration, auth/session integration, build, tests and end-to-end flows have been exercised with a dedicated development Neon project.
