@@ -16,7 +16,7 @@ export function StudentAssessmentList() {
     if (!response.ok) throw new Error(data.error || "Unable to load assessments.");
     setItems(data.assessments);
   }, []);
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
 
   async function start(id: string) {
     setBusy(id); setError("");
