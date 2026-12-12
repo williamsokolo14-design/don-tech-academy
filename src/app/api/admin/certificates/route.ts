@@ -82,6 +82,11 @@ export async function POST(request: NextRequest) {
       [row.id, row.student_id, row.course_id, certificateNumber, verificationCode,
        row.full_name, row.course_title, access.profile!.id]
     );
+    await client.query(
+      `INSERT INTO audit_events (actor_profile_id, action, entity_type, entity_id, after_data)
+       VALUES ($1, 'certificate.issued', 'certificate', $2, $3::jsonb)`,
+      [access.profile!.id, created.rows[0].id, JSON.stringify({ certificate_number: certificateNumber, enrolment_id: enrolmentId })]
+    );
     await client.query("COMMIT");
     return NextResponse.json({ certificate: created.rows[0] }, { status: 201 });
   } catch {
