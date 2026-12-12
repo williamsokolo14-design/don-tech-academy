@@ -24,15 +24,16 @@ export function StudentAttempt({ attemptId }: { attemptId: string }) {
     setAnswers(Object.fromEntries((data.questions || []).filter((q: Question) => q.saved_response !== null && q.saved_response !== undefined).map((q: Question) => [q.id, q.saved_response as string | string[]])));
   }, [attemptId]);
 
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
   useEffect(() => {
     if (!attempt?.expiresAt) return;
     const update = () => {
       const seconds = Math.max(0, Math.floor((new Date(attempt.expiresAt!).getTime() - Date.now()) / 1000));
       setRemaining(`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`);
     };
-    update(); const timer = window.setInterval(update, 1000);
-    return () => window.clearInterval(timer);
+    const initial = window.setTimeout(update, 0);
+    const timer = window.setInterval(update, 1000);
+    return () => { window.clearTimeout(initial); window.clearInterval(timer); };
   }, [attempt?.expiresAt]);
 
   function changeAnswer(id: string, value: string | string[]) {
