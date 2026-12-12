@@ -44,7 +44,7 @@ export function CurriculumManager({ courseId, courseTitle }: { courseId: string;
       const prepare = await fetch("/api/admin/videos/upload", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: videoFile.name, maxDurationSeconds: 7200 })
+        body: JSON.stringify({ courseId, name: videoFile.name, maxDurationSeconds: 7200 })
       });
       const prepared = await prepare.json();
       if (!prepare.ok) throw new Error(prepared.error || "Could not prepare video upload.");
