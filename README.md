@@ -46,7 +46,7 @@ No real service credentials belong in this repository. Do not reuse any DON SENT
 Requires Node.js 20.9 or later.
 
 1. Clone this repository.
-2. Run `npm install`.
+2. Run `npm ci` to install the exact versions in the committed lockfile.
 3. Copy `.env.example` to `.env.local`.
 4. Configure a dedicated Neon project and the required environment variables.
 5. Apply migrations from `docs/database` in numeric order.
