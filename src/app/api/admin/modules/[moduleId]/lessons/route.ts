@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { authorizeApi } from "@/lib/auth/api-authorization";
+import { authorizeCourseApi } from "@/lib/auth/api-authorization";
 
 export const runtime = "nodejs";
 
 type Context = { params: Promise<{ moduleId: string }> };
 
 export async function GET(_request: NextRequest, context: Context) {
-  const access = await authorizeApi(["super_admin"]);
-  if (access.response) return access.response;
   const { moduleId } = await context.params;
+  const moduleAccess = await db.query("SELECT course_id FROM course_modules WHERE id = $1", [moduleId]);
+  if (!moduleAccess.rowCount) return NextResponse.json({ error: "Module not found." }, { status: 404 });
+  const access = await authorizeCourseApi(moduleAccess.rows[0].course_id);
+  if (access.response) return access.response;
   const result = await db.query(
     `SELECT id, module_id, title, summary, duration_seconds, is_preview, position, status
        FROM lessons WHERE module_id = $1 ORDER BY position ASC`,
@@ -19,9 +21,11 @@ export async function GET(_request: NextRequest, context: Context) {
 }
 
 export async function POST(request: NextRequest, context: Context) {
-  const access = await authorizeApi(["super_admin"]);
-  if (access.response) return access.response;
   const { moduleId } = await context.params;
+  const moduleAccess = await db.query("SELECT course_id FROM course_modules WHERE id = $1", [moduleId]);
+  if (!moduleAccess.rowCount) return NextResponse.json({ error: "Module not found." }, { status: 404 });
+  const access = await authorizeCourseApi(moduleAccess.rows[0].course_id);
+  if (access.response) return access.response;
   let body: unknown;
   try { body = await request.json(); } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
