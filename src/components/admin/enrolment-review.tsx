@@ -16,7 +16,7 @@ export function EnrolmentReview() {
     if (!response.ok) throw new Error(data.error || "Unable to load requests.");
     setItems(data.enrolments);
   }, []);
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
   async function review(id: string, status: "active" | "cancelled") {
     setBusy(id); setError("");
     try {
