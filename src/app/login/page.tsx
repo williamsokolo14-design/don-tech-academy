@@ -22,6 +22,11 @@ export default function LoginPage() {
         setError(result.error.message || "Unable to sign in. Check your details and try again.");
         return;
       }
+      const provision = await fetch("/api/profile/provision", { method: "POST" });
+      if (!provision.ok) {
+        setError("You are signed in, but your learner profile could not be prepared. Please contact the academy administrator.");
+        return;
+      }
       router.push("/dashboard");
       router.refresh();
     } catch {
