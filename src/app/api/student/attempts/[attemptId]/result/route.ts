@@ -17,7 +17,7 @@ export async function GET(_request: Request, context: Context) {
             a.title, a.kind, a.pass_mark
        FROM assessment_attempts at
        JOIN assessments a ON a.id = at.assessment_id
-      WHERE at.id = $1 AND at.student_id = $2
+      WHERE at.id = $1 AND at.student_id = $1
       LIMIT 1`,
     [attemptId, access.profile!.id]
   );
@@ -34,10 +34,10 @@ export async function GET(_request: Request, context: Context) {
                WHERE o.question_id = q.id AND o.is_correct = TRUE), '[]'::json)
               ELSE NULL END AS correct_answers
        FROM assessment_questions q
-       LEFT JOIN assessment_answers ans ON ans.question_id = q.id AND ans.attempt_id = $2
-      WHERE q.assessment_id = (SELECT assessment_id FROM assessment_attempts WHERE id = $2)
+       LEFT JOIN assessment_answers ans ON ans.question_id = q.id AND ans.attempt_id = $1
+      WHERE q.assessment_id = (SELECT assessment_id FROM assessment_attempts WHERE id = $1)
       ORDER BY q.position`,
-    [attempt.id, attempt.id]
+    [attempt.id]
   );
   return NextResponse.json({ attempt, answers: answers.rows });
 }
