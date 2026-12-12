@@ -17,8 +17,8 @@ export default async function super_adminDashboardPage() {
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/50">Your academy control centre will manage users, programmes, courses, payments, certificates, and platform reporting.</p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">User administration</h2><p className="mt-3 text-sm leading-6 text-white/45">Manage learner and instructor accounts and controlled role assignments.</p><span className="mt-5 inline-block text-xs text-[#d6ad55]">Module planned</span></article>
-            <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">Programmes and courses</h2><p className="mt-3 text-sm leading-6 text-white/45">Publish and maintain the academy learning catalogue.</p><span className="mt-5 inline-block text-xs text-[#d6ad55]">Module planned</span></article>
-            <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">Platform oversight</h2><p className="mt-3 text-sm leading-6 text-white/45">Review enrolments, payment events, certificates, and audit activity.</p><span className="mt-5 inline-block text-xs text-[#d6ad55]">Module planned</span></article>
+            <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">Programmes and courses</h2><p className="mt-3 text-sm leading-6 text-white/45">Create programmes, courses, modules, lessons and control publication.</p><Link href="/admin/catalog" className="mt-5 inline-block text-xs text-[#d6ad55]">Manage catalogue →</Link></article>
+            <article className="rounded-2xl border border-white/10 bg-[#111] p-6"><h2 className="font-semibold">Enrolment requests</h2><p className="mt-3 text-sm leading-6 text-white/45">Review learner requests and approve or decline course access.</p><Link href="/admin/enrolments" className="mt-5 inline-block text-xs text-[#d6ad55]">Review requests →</Link></article>
           </div>
         </section>
       </div>
