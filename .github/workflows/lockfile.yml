@@ -29,11 +29,7 @@ jobs:
 
       - name: Generate package lock
         run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --no-audit --no-fund
-          else
-            echo "package-lock.json already exists; no change needed."
-          fi
+          npm install --package-lock-only --no-audit --no-fund
 
       - name: Commit lockfile
         run: |
