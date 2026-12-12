@@ -19,6 +19,7 @@ const allowedTypes = new Set([
 
 export async function GET(_request: NextRequest, context: Context) {
   const { courseId } = await context.params;
+  if (!/^[0-9a-f-]{36}$/i.test(courseId)) return NextResponse.json({ error: "Invalid course ID." }, { status: 400 });
   const access = await authorizeCourseApi(courseId);
   if (access.response) return access.response;
   const result = await db.query(
