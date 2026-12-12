@@ -1,0 +1,35 @@
+# Phase 7 — Certificates and public verification
+
+## Implemented in the repository
+- Certificate records tied to a completed course enrolment.
+- Super-admin issuance workflow; server reads student/course names from trusted database records.
+- Unique certificate number and cryptographically random verification code.
+- Snapshot of the learner and course names at issuance time.
+- Student certificate wallet.
+- Server-generated PDF certificate using `pdf-lib`.
+- Public verification page and API.
+- Public verification distinguishes valid, revoked and unknown certificate records.
+- Certificate PDF access is restricted to its owner or a super administrator.
+- Duplicate issuance for the same enrolment is rejected.
+
+## Security and integrity rules
+- The issuance endpoint accepts only an enrolment ID, not client-provided names or certificate identifiers.
+- Only enrolments already marked `completed` qualify.
+- The enrolment row is locked during issuance and the database enforces one certificate per enrolment.
+- Verification codes are generated server-side using Node cryptographic randomness.
+- Public verification exposes only the certificate holder, course, number, issue date and validity status.
+- PDF downloads are private/no-store and require the certificate owner or super-admin session.
+- Revocation columns exist in the database; a controlled revocation UI/API is not implemented yet.
+
+## Migration and dependency
+- Apply `docs/database/004_certificates.sql` after migrations 001, 002 and 003.
+- `pdf-lib` was added to `package.json`. Dependencies have not been installed and no package lock has been generated in this workflow.
+
+## Verification boundary / remaining work
+- No live academy database is connected and no migrations have been applied.
+- No TypeScript check, lint, production build, PDF rendering test, browser test or end-to-end test has been run.
+- Certificate issuance currently requires a super administrator to issue each certificate manually.
+- Automated issuance after course completion is not implemented.
+- Certificate revocation workflow, audit-event integration, certificate design review, and Unicode font embedding for names outside the standard PDF font character set remain outstanding.
+- The current course-completion rule is based on published lesson progress; administrators should confirm completion records before issuing.
+- Do not treat certificates as production-verifiable until the database migration and full issuance/download/public-verification flows have been tested on a dedicated development environment.
