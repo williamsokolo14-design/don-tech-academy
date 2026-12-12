@@ -25,7 +25,7 @@ export function AssessmentManager() {
     setCourses(cd.courses); setAssessments(ad.assessments);
   }, []);
 
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
   const current = assessments.find(a => a.id === selected);
   const selectedCourse = courses.find(c => c.id === courseId);
 
