@@ -72,8 +72,8 @@ export async function PATCH(request: NextRequest) {
       [nextRole, nextActive, profileId]
     );
     await client.query(
-      `INSERT INTO audit_events (actor_profile_id, action, entity_type, entity_id, before_data, after_data)
-       VALUES ($1, 'profile.admin_update', 'profile', $2, $3::jsonb, $4::jsonb)`,
+      `INSERT INTO audit_events (actor_profile_id, action, entity_type, entity_id, before_data, after_data, reason)
+       VALUES ($1, 'profile.admin_update', 'profile', $2, $3::jsonb, $4::jsonb, 'Super-admin action via user administration screen')`,
       [access.profile!.id, profileId,
         JSON.stringify({ role: target.role, is_active: target.is_active }),
         JSON.stringify({ role: nextRole, is_active: nextActive })]
