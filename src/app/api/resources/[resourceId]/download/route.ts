@@ -42,7 +42,7 @@ export async function GET(_request: Request, context: Context) {
 
   try {
     const url = await createResourceDownloadUrl(resource.object_key, resource.file_name, resource.content_type);
-    return NextResponse.redirect(url, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.redirect(url, { headers: { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
   } catch {
     return NextResponse.json({ error: "The download service is temporarily unavailable." }, { status: 503 });
   }
