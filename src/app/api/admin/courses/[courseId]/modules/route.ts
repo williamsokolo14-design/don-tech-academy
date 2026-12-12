@@ -19,9 +19,9 @@ export async function GET(_request: NextRequest, context: Context) {
 }
 
 export async function POST(request: NextRequest, context: Context) {
-  const access = await authorizeApi(["super_admin"]);
-  if (access.response) return access.response;
   const { courseId } = await context.params;
+  const access = await authorizeCourseApi(courseId);
+  if (access.response) return access.response;
   let body: unknown;
   try { body = await request.json(); } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
