@@ -17,7 +17,9 @@
     "@neon/auth": "0.8.2",
     "pg": "^8.16.3",
     "server-only": "^0.0.1",
-    "pdf-lib": "^1.17.1"
+    "pdf-lib": "^1.17.1",
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/s3-request-presigner": "^3.750.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
