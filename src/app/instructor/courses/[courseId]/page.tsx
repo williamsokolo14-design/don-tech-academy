@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/lib/auth/authorization";
 import { db } from "@/lib/db";
 import { CurriculumManager } from "@/components/admin/curriculum-manager";
+import { CourseResourceManager } from "@/components/admin/course-resource-manager";
 
 export const dynamic = "force-dynamic";
 
@@ -18,5 +19,5 @@ export default async function InstructorCoursePage({ params }: { params: Promise
   );
   const course = result.rows[0] as { id: string; title: string } | undefined;
   if (!course) notFound();
-  return <CurriculumManager courseId={course.id} courseTitle={course.title} basePath="/instructor" />;
+  return <><CurriculumManager courseId={course.id} courseTitle={course.title} basePath="/instructor" /><div className="mx-auto max-w-5xl px-5 pb-12"><CourseResourceManager courseId={course.id} /></div></>;
 }
