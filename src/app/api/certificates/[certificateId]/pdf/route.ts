@@ -48,7 +48,10 @@ export async function GET(_request: Request, context: Context) {
   page.drawText(`Certificate No: ${cert.certificate_number}`, { x: 60, y: 112, size: 10, font: bodyFont, color: dark });
   page.drawText("Verify this certificate:", { x: 580, y: 135, size: 10, font: bodyFont, color: dark });
   page.drawText(`${process.env.NEXT_PUBLIC_APP_URL || ""}/verify/${cert.verification_code}`, { x: 580, y: 116, size: 8, font: bodyFont, color: gold, maxWidth: 220 });
-  page.drawText("Learn. Build. Innovate.", { x: 0, y: 65, size: 11, font: titleFont, color: gold, maxWidth: 842, align: "center" });
+  const tagline = "Learn. Build. Innovate.";
+  const taglineSize = 11;
+  const taglineWidth = titleFont.widthOfTextAtSize(tagline, taglineSize);
+  page.drawText(tagline, { x: (page.getWidth() - taglineWidth) / 2, y: 65, size: taglineSize, font: titleFont, color: gold });
 
   const bytes = await pdf.save();
   return new NextResponse(new Uint8Array(bytes), {
