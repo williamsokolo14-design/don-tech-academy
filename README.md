@@ -58,4 +58,4 @@ Useful scripts:
 - `npm run typecheck`
 - `npm run build`
 
-See `docs/database/README.md` and `docs/architecture/neon-auth-setup.md` before configuring the backend.
+See `docs/database/README.md`, `docs/architecture/neon-auth-setup.md`, `docs/architecture/course-resources.md`, and `docs/operations/production-readiness.md` before configuring the backend.
