@@ -45,6 +45,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
       `SELECT id, title, description, file_name, file_size_bytes, is_preview
          FROM course_resources
         WHERE course_id = $1 AND status = 'ready'
+          AND (lesson_id IS NULL OR EXISTS (SELECT 1 FROM lessons l WHERE l.id = course_resources.lesson_id AND l.status = 'published'))
         ORDER BY created_at DESC`,
       [course.id]
     )
