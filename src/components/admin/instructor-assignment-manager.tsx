@@ -18,7 +18,7 @@ export function InstructorAssignmentManager({ courseId }: { courseId: string }) 
     setInstructors(data.instructors);
   }, [courseId]);
 
-  useEffect(() => { load().catch(e => setError(e.message)); }, [load]);
+  useEffect(() => { void Promise.resolve().then(load).catch(e => setError(e.message)); }, [load]);
 
   async function assign(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(""); setNotice("");
