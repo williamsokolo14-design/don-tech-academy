@@ -9,7 +9,7 @@ export default async function super_adminDashboardPage() {
     `SELECT
        (SELECT COUNT(*)::int FROM profiles WHERE role = 'student' AND is_active = TRUE) AS active_students,
        (SELECT COUNT(*)::int FROM courses WHERE status = 'published') AS published_courses,
-       (SELECT COUNT(*)::int FROM enrolments WHERE status IN ('active','completed')) AS active_enrolments,
+       (SELECT COUNT(*)::int FROM enrolments WHERE status = 'active') AS active_enrolments,
        (SELECT COUNT(*)::int FROM enrolments WHERE status = 'completed') AS completed_courses`
   );
   const totals = metrics.rows[0];
