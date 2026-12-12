@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { requireRole } from "@/lib/auth/authorization";
 import { CurriculumManager } from "@/components/admin/curriculum-manager";
 import { db } from "@/lib/db";
