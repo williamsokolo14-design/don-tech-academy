@@ -48,12 +48,6 @@ export async function GET(_request: Request, context: RouteContext) {
   }
 
   if (attempt.expiresAt && new Date(attempt.expiresAt).getTime() <= Date.now()) {
-    await db.query(
-      `UPDATE assessment_attempts
-          SET status = 'expired', updated_at = NOW()
-        WHERE id = $1 AND student_id = $2 AND status = 'in_progress'`,
-      [attemptId, access.profile!.id]
-    );
     return NextResponse.json({ error: "The assessment time has expired." }, { status: 410 });
   }
 
