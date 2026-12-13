@@ -44,7 +44,7 @@ export function InstructorAssignmentManager({ courseId }: { courseId: string }) 
     finally { setBusy(false); }
   }
 
-  return <section className="mt-10 rounded-2xl border border-white/10 bg-[#111] p-6">
+  return <section className="mt-8 rounded-2xl border border-white/10 bg-[#111] p-4 sm:mt-10 sm:p-6">
     <h2 className="text-xl font-bold">Course instructors</h2>
     <p className="mt-2 text-xs leading-6 text-white/45">Only active accounts with the instructor role can be assigned.</p>
     {error && <p role="alert" className="mt-4 text-sm text-red-300">{error}</p>}
