@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { authorizeApi } from "@/lib/auth/api-authorization";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 type Context = { params: Promise<{ assessmentId: string }> };
@@ -35,6 +36,8 @@ export async function GET(_request: NextRequest, context: Context) {
 }
 
 export async function POST(request: NextRequest, context: Context) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const access = await authorizeApi(["super_admin", "instructor"]);
   if (access.response) return access.response;
   const { assessmentId } = await context.params;
