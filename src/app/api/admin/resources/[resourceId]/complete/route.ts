@@ -2,11 +2,14 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { authorizeCourseApi } from "@/lib/auth/api-authorization";
 import { verifyResourceObject } from "@/lib/storage/s3";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 type Context = { params: Promise<{ resourceId: string }> };
 
 export async function POST(_request: Request, context: Context) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const { resourceId } = await context.params;
   if (!/^[0-9a-f-]{36}$/i.test(resourceId)) {
     return NextResponse.json({ error: "Invalid resource ID." }, { status: 400 });
