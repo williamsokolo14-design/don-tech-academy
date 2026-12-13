@@ -16,6 +16,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
 
+  if (user.emailVerified !== true) {
+    return NextResponse.json(
+      { error: "Please verify your email address before continuing." },
+      { status: 403 }
+    );
+  }
+
   const fullName =
     typeof user.name === "string" && user.name.trim().length > 0
       ? user.name.trim().slice(0, 160)
