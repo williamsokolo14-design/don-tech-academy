@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { authorizeCourseApi } from "@/lib/auth/api-authorization";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 
@@ -21,6 +22,8 @@ export async function GET(_request: NextRequest, context: Context) {
 }
 
 export async function POST(request: NextRequest, context: Context) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const { moduleId } = await context.params;
   const moduleAccess = await db.query("SELECT course_id FROM course_modules WHERE id = $1", [moduleId]);
   if (!moduleAccess.rowCount) return NextResponse.json({ error: "Module not found." }, { status: 404 });
