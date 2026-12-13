@@ -2,11 +2,14 @@ import { NextResponse } from "next/server";
 import { authorizeApi } from "@/lib/auth/api-authorization";
 import { db } from "@/lib/db";
 import { createStreamDirectUpload } from "@/lib/video/cloudflare-stream";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 type Context = { params: Promise<{ lessonId: string }> };
 
 export async function POST(request: Request, context: Context) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const access = await authorizeApi(["super_admin"]);
   if (access.response) return access.response;
   const { lessonId } = await context.params;
