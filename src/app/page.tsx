@@ -61,7 +61,7 @@ export default async function HomePage() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-5 sm:py-4 lg:px-8">
           <Link href={profile ? "/dashboard" : "/"} className="flex min-w-0 shrink items-center gap-2 sm:gap-3" aria-label="DON TECH ACADEMY home">
-            <Image src="/don-tech-logo.png" alt="DON TECH original metallic circuit logo" width={400} height={200} priority className="h-12 w-24 object-contain sm:h-14 sm:w-28" />
+            <Image src="/don-tech-logo.png" alt="DON TECH original metallic circuit logo" width={400} height={200} priority className="h-12 w-24 object-contain sm:h-14 sm:w-28" unoptimized />
             <span className="hidden text-[9px] font-bold tracking-[0.28em] text-academy-gold sm:block">ACADEMY</span>
           </Link>
 
@@ -71,11 +71,11 @@ export default async function HomePage() {
             <a href="#how-it-works" className="transition hover:text-academy-gold">How it works</a>
           </nav>
 
-          <MobileMenu items={[{ href: "#programmes", label: "Programmes" }, { href: "#about", label: "Why learn with us" }, { href: "#how-it-works", label: "How it works" }, { href: "/programmes", label: "Explore courses" }]} />
+          <MobileMenu items={[...(profile ? [{ href: "/dashboard", label: "My dashboard" }] : []), { href: "#programmes", label: "Programmes" }, { href: "#about", label: "Why learn with us" }, { href: "#how-it-works", label: "How it works" }, { href: "/programmes", label: "Explore courses" }, ...(!profile ? [{ href: "/login", label: "Sign in" }, { href: "/register", label: "Sign up" }] : [])]} />
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             {profile ? (
-              <Link href="/dashboard" className="rounded-full border border-academy-gold/60 px-3 py-2 text-[11px] font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:px-4 sm:text-sm">My dashboard</Link>
+              <Link href="/dashboard" className="hidden rounded-full border border-academy-gold/60 px-3 py-2 text-[11px] font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:inline-flex sm:px-4 sm:text-sm">My dashboard</Link>
             ) : (
               <>
                 <Link href="/login" className="rounded-full px-2 py-2 text-[11px] text-white/75 transition hover:text-academy-gold sm:px-4 sm:text-sm">Sign in</Link>
