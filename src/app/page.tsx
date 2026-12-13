@@ -71,8 +71,6 @@ export default async function HomePage() {
             <a href="#how-it-works" className="transition hover:text-academy-gold">How it works</a>
           </nav>
 
-          <MobileMenu items={[...(profile ? [{ href: "/dashboard", label: "My dashboard" }] : []), { href: "#programmes", label: "Programmes" }, { href: "#about", label: "Why learn with us" }, { href: "#how-it-works", label: "How it works" }, { href: "/programmes", label: "Explore courses" }, ...(!profile ? [{ href: "/login", label: "Sign in" }, { href: "/register", label: "Sign up" }] : [])]} />
-
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             {profile ? (
               <Link href="/dashboard" className="hidden rounded-full border border-academy-gold/60 px-3 py-2 text-[11px] font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:inline-flex sm:px-4 sm:text-sm">My dashboard</Link>
@@ -83,6 +81,7 @@ export default async function HomePage() {
               </>
             )}
             <Link href="/programmes" className="hidden items-center gap-2 rounded-full bg-academy-gold px-5 py-2.5 text-xs font-bold text-black transition hover:bg-[#e6c477] sm:inline-flex">Explore courses <ArrowRight size={15} /></Link>
+            <MobileMenu items={[...(profile ? [{ href: "/dashboard", label: "My dashboard" }] : []), { href: "#programmes", label: "Programmes" }, { href: "#about", label: "Why learn with us" }, { href: "#how-it-works", label: "How it works" }, { href: "/programmes", label: "Explore courses" }, ...(!profile ? [{ href: "/login", label: "Sign in" }, { href: "/register", label: "Sign up" }] : [])]} />
           </div>
         </div>
       </header>
