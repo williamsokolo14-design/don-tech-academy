@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeCourseApi } from "@/lib/auth/api-authorization";
 import { createStreamDirectUpload } from "@/lib/video/cloudflare-stream";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   let body: unknown;
   try {
     body = await request.json();
