@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { authorizeApi } from "@/lib/auth/api-authorization";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 
@@ -26,6 +27,8 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const access = await authorizeApi(["student"]);
   if (access.response) return access.response;
   let body: unknown;
@@ -46,7 +49,8 @@ export async function POST(request: NextRequest) {
       `INSERT INTO enrolments (student_id, course_id, status)
        VALUES ($1, $2, 'pending')
        ON CONFLICT (student_id, course_id) DO UPDATE
-         SET status = CASE WHEN enrolments.status = 'cancelled' THEN 'pending'::enrolment_status ELSE enrolments.status END,\n             updated_at = NOW()
+         SET status = CASE WHEN enrolments.status = 'cancelled' THEN 'pending'::enrolment_status ELSE enrolments.status END,
+             updated_at = NOW()
        RETURNING id, status, course_id`,
       [access.profile!.id, courseId]
     );
