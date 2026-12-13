@@ -2,6 +2,8 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth/authorization";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
+export const dynamic = "force-dynamic";
+
 export default async function InstructorCoursesPage() {
   const profile = await requireRole(["instructor"]);
   const { db } = await import("@/lib/db");
