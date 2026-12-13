@@ -28,10 +28,10 @@ export default async function AdminPaymentsPage() {
     )
   ]);
   const totals = summary.rows[0];
-  return <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-6xl">
-    <header className="flex items-center justify-between border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><Link href="/admin" className="text-xs text-white/50">Back to admin</Link></header>
-    <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">FINANCE & RECONCILIATION</p><h1 className="mt-3 text-4xl font-black">Payments</h1>
-    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  return <main className="min-h-screen bg-[#090909] px-4 py-6 text-[#f5f0e6] sm:px-5 sm:py-10"><div className="mx-auto max-w-6xl">
+    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><Link href="/admin" className="text-xs text-white/50">Back to admin</Link></header>
+    <p className="mt-8 text-xs sm:mt-12 font-bold tracking-[0.2em] text-[#d6ad55]">FINANCE & RECONCILIATION</p><h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Payments</h1>
+    <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
       <article className="rounded-2xl border border-white/10 bg-[#111] p-5"><p className="text-xs text-white/40">Successful revenue</p><p className="mt-3 text-2xl font-black text-[#d6ad55]">{money(Number(totals.revenue_kobo))}</p></article>
       <article className="rounded-2xl border border-white/10 bg-[#111] p-5"><p className="text-xs text-white/40">Successful payments</p><p className="mt-3 text-2xl font-black">{totals.successful}</p></article>
       <article className="rounded-2xl border border-white/10 bg-[#111] p-5"><p className="text-xs text-white/40">Pending / initializing</p><p className="mt-3 text-2xl font-black">{totals.pending}</p></article>
