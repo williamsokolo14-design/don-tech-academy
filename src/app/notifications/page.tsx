@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { MarkReadButton } from "@/components/notifications/mark-read-button";
 
+export const dynamic = "force-dynamic";
+
 export default async function NotificationsPage() {
   const profile = await requireProfile();
   let notifications: Array<{id:string;title:string;body:string;category:string;href:string|null;read_at:string|null;created_at:string}> = [];
