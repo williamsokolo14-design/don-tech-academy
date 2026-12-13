@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { requireRole } from "@/lib/auth/authorization";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { MobileMenu } from "@/components/navigation/mobile-menu";
 import { db } from "@/lib/db";
 
 export default async function super_adminDashboardPage() {
@@ -19,7 +20,7 @@ export default async function super_adminDashboardPage() {
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-col items-start justify-between gap-4 border-b sm:flex-row sm:items-center border-white/10 pb-6">
           <Link href="/" aria-label="DON TECH ACADEMY home" className="inline-flex items-center"><Image src="/don-tech-logo.png" alt="DON TECH original metallic circuit logo" width={400} height={200} className="h-14 w-28 object-contain" /><span className="ml-1 text-[9px] font-bold tracking-[0.2em] text-[#d6ad55]">ACADEMY</span></Link>
-          <SignOutButton />
+          <div className="flex items-center gap-3"><MobileMenu label="Admin navigation" items={[{ href: "/admin", label: "Dashboard" }, { href: "/admin/catalog", label: "Programmes & courses" }, { href: "/admin/users", label: "Users" }, { href: "/admin/enrolments", label: "Enrolments" }, { href: "/admin/assessments", label: "Assessments" }, { href: "/admin/reviews", label: "Written reviews" }, { href: "/admin/certificates", label: "Certificates" }, { href: "/admin/announcements", label: "Announcements" }, { href: "/admin/payments", label: "Payments" }]} /><SignOutButton /></div>
         </header>
         <section className="mt-8 sm:mt-14">
           <p className="text-xs font-bold tracking-[0.2em] text-[#d6ad55]">SUPER_ADMIN PORTAL</p>
