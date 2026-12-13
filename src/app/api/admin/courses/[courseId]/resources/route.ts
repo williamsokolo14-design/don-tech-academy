@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { authorizeCourseApi } from "@/lib/auth/api-authorization";
 import { createResourceObjectKey, createResourceUploadUrl } from "@/lib/storage/s3";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 type Context = { params: Promise<{ courseId: string }> };
@@ -37,6 +38,8 @@ export async function GET(_request: NextRequest, context: Context) {
 }
 
 export async function POST(request: NextRequest, context: Context) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const { courseId } = await context.params;
   if (!/^[0-9a-f-]{36}$/i.test(courseId)) return NextResponse.json({ error: "Invalid course ID." }, { status: 400 });
   const access = await authorizeCourseApi(courseId);
