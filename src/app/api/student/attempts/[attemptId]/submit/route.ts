@@ -6,7 +6,7 @@ import { requireSameOrigin } from "@/lib/security/request-origin";
 export const runtime = "nodejs";
 type Context = { params: Promise<{ attemptId: string }> };
 
-export async function POST(_request: Request, context: Context) {
+export async function POST(request: Request, context: Context) {
   const originError = requireSameOrigin(request);
   if (originError) return originError;
   const access = await authorizeApi(["student"]);
