@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { authorizeCourseApi } from "@/lib/auth/api-authorization";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export const runtime = "nodejs";
 type Context = { params: Promise<{ lessonId: string }> };
 
 export async function PATCH(request: NextRequest, context: Context) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const { lessonId } = await context.params;
   const ownership = await db.query(
     "SELECT m.course_id FROM lessons l JOIN course_modules m ON m.id = l.module_id WHERE l.id = $1",
