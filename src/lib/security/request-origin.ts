@@ -1,11 +1,11 @@
 import "server-only";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 /**
  * Reject cross-origin browser mutations before they reach authenticated handlers.
  * Webhooks must use provider signatures instead and should not call this helper.
  */
-export function requireSameOrigin(request: NextRequest): NextResponse | null {
+export function requireSameOrigin(request: Request): NextResponse | null {
   const origin = request.headers.get("origin");
   if (!origin) {
     return NextResponse.json({ error: "Request origin is required." }, { status: 403 });
@@ -16,7 +16,7 @@ export function requireSameOrigin(request: NextRequest): NextResponse | null {
   try {
     suppliedOrigin = new URL(origin).origin;
     expectedOrigin = new URL(
-      process.env.NEXT_PUBLIC_APP_URL || request.nextUrl.origin
+      process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin
     ).origin;
   } catch {
     return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
