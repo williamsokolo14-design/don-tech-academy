@@ -53,13 +53,13 @@ export default function HomePage() {
   return (
     <main className="min-h-screen overflow-hidden bg-academy-ink text-academy-cream">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <Link href="/" className="flex items-center gap-3" aria-label="DON TECH ACADEMY home">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-academy-gold/50 bg-academy-gold/10 text-lg font-black text-academy-gold">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-5 sm:py-4 lg:px-8">
+          <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-3" aria-label="DON TECH ACADEMY home">
+            <span className="flex h-9 w-9 shrink-0 items-center sm:h-10 sm:w-10 justify-center rounded-xl border border-academy-gold/50 bg-academy-gold/10 text-lg font-black text-academy-gold">
               D
             </span>
             <span>
-              <span className="block text-sm font-black tracking-[0.2em]">DON TECH</span>
+              <span className="block text-xs font-black tracking-[0.15em] sm:text-sm sm:tracking-[0.2em]">DON TECH</span>
               <span className="block text-[9px] tracking-[0.32em] text-academy-gold">ACADEMY</span>
             </span>
           </Link>
@@ -70,11 +70,11 @@ export default function HomePage() {
             <a href="#how-it-works" className="transition hover:text-academy-gold">How it works</a>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link href="/login" className="rounded-full px-2 py-2 text-xs text-white/75 transition hover:text-academy-gold sm:px-4 sm:text-sm">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <Link href="/login" className="rounded-full px-2 py-2 text-[11px] text-white/75 transition hover:text-academy-gold sm:px-4 sm:text-sm">
               Sign in
             </Link>
-            <Link href="/register" className="inline-flex items-center rounded-full border border-academy-gold/60 px-3 py-2 text-xs font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:px-4 sm:text-sm">
+            <Link href="/register" className="inline-flex min-h-10 items-center rounded-full border border-academy-gold/60 px-3 py-2 text-[11px] font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:px-4 sm:text-sm">
               Sign up
             </Link>
             <Link href="/programmes" className="hidden items-center gap-2 rounded-full bg-academy-gold px-5 py-2.5 text-xs font-bold text-black transition hover:bg-[#e6c477] sm:inline-flex">
@@ -86,18 +86,18 @@ export default function HomePage() {
 
       <section className="relative">
         <div className="pointer-events-none absolute -right-40 top-10 h-[30rem] w-[30rem] rounded-full bg-academy-gold/10 blur-[130px]" />
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 md:grid-cols-[1.08fr_0.92fr] md:py-32 lg:px-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-5 sm:py-20 md:grid-cols-[1.08fr_0.92fr] md:gap-14 md:py-32 lg:px-8">
           <div className="relative z-10">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-academy-gold/30 bg-academy-gold/5 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-academy-gold">
+            <div className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-academy-gold/30 bg-academy-gold/5 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-academy-gold">
               <Sparkles size={13} /> YOUR NEXT CHAPTER STARTS HERE
             </div>
-            <h1 className="max-w-3xl text-5xl font-black leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-black leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
               Turn your curiosity into <span className="text-academy-gold">capability.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/60 sm:text-lg">
+            <p className="mt-5 max-w-xl text-sm leading-7 text-white/60 sm:mt-7 sm:text-lg sm:leading-8">
               Develop practical technology skills, work on meaningful projects, and prepare to create your place in the digital world.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-10 sm:flex-row">
               <Link href="/programmes" className="inline-flex items-center justify-center gap-3 rounded-full bg-academy-gold px-7 py-4 text-sm font-bold text-black transition hover:-translate-y-0.5 hover:bg-[#e6c477]">
                 Explore programmes <ArrowRight size={17} />
               </Link>
@@ -105,16 +105,16 @@ export default function HomePage() {
                 Discover the academy
               </a>
             </div>
-            <div className="mt-14 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-7 text-xs text-white/45">
+            <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-7 text-xs text-white/45">
               <span className="flex items-center gap-2"><CheckCircle2 size={15} className="text-academy-gold" /> Learn at your pace</span>
               <span className="flex items-center gap-2"><CheckCircle2 size={15} className="text-academy-gold" /> Build practical skills</span>
               <span className="flex items-center gap-2"><CheckCircle2 size={15} className="text-academy-gold" /> Grow with purpose</span>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-lg">
+          <div className="relative mx-auto w-full min-w-0 max-w-lg">
             <div className="absolute inset-8 rounded-full bg-academy-gold/10 blur-3xl" />
-            <div className="relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#1b1a17] to-[#0d0d0d] p-5 shadow-2xl shadow-black">
+            <div className="relative rounded-2xl border border-white/10 bg-gradient-to-br from-[#1b1a17] to-[#0d0d0d] p-4 shadow-2xl shadow-black sm:rounded-[2rem] sm:p-5">
               <div className="flex items-center justify-between border-b border-white/10 pb-5">
                 <div>
                   <p className="text-[10px] tracking-[0.24em] text-academy-gold">THE LEARNING EXPERIENCE</p>
@@ -122,12 +122,12 @@ export default function HomePage() {
                 </div>
                 <span className="rounded-full border border-green-400/20 bg-green-400/10 px-3 py-1 text-[10px] text-green-300">Learn • Build • Grow</span>
               </div>
-              <div className="my-6 rounded-2xl border border-academy-gold/20 bg-black/40 p-6">
+              <div className="my-5 rounded-2xl border border-academy-gold/20 bg-black/40 p-4 sm:my-6 sm:p-6">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-academy-gold text-black">
                   <GraduationCap size={25} />
                 </div>
                 <p className="mt-6 text-xs tracking-[0.2em] text-white/40">DON TECH ACADEMY</p>
-                <p className="mt-2 text-3xl font-black">Learn with direction.</p>
+                <p className="mt-2 text-2xl font-black sm:text-3xl">Learn with direction.</p>
                 <p className="mt-3 text-sm leading-6 text-white/50">A focused environment for learning technology and developing real-world ability.</p>
                 <div className="mt-7 h-1.5 overflow-hidden rounded-full bg-white/10">
                   <div className="h-full w-2/3 rounded-full bg-academy-gold" />
@@ -151,7 +151,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="programmes" className="border-y border-white/10 bg-[#0e0e0e] py-24">
+      <section id="programmes" className="border-y border-white/10 bg-[#0e0e0e] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
@@ -183,7 +183,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="about" className="py-24">
+      <section id="about" className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-5 md:grid-cols-2 md:items-center lg:px-8">
           <div>
             <p className="text-xs font-bold tracking-[0.25em] text-academy-gold">MORE THAN JUST LESSONS</p>
@@ -206,7 +206,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="how-it-works" className="border-y border-white/10 bg-[#0e0e0e] py-20">
+      <section id="how-it-works" className="border-y border-white/10 bg-[#0e0e0e] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 text-center lg:px-8">
           <p className="text-xs font-bold tracking-[0.25em] text-academy-gold">YOUR LEARNING JOURNEY</p>
           <h2 className="mt-4 text-3xl font-black sm:text-4xl">Three steps. A stronger future.</h2>
@@ -226,8 +226,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-5 py-24">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-academy-gold/25 bg-gradient-to-r from-[#211b10] to-[#11100d] px-7 py-14 text-center sm:px-14">
+      <section className="px-4 py-16 sm:px-5 sm:py-24">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-academy-gold/25 bg-gradient-to-r from-[#211b10] to-[#11100d] px-5 py-10 text-center sm:rounded-3xl sm:px-14 sm:py-14">
           <p className="text-xs font-bold tracking-[0.25em] text-academy-gold">LEARN. BUILD. INNOVATE.</p>
           <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-black sm:text-5xl">Your next opportunity begins with what you learn today.</h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/50">Take the first step towards building useful skills and creating meaningful work.</p>
