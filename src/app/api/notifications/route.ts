@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentProfile } from "@/lib/auth/authorization";
 import { db } from "@/lib/db";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export async function GET() {
   const profile = await getCurrentProfile();
@@ -22,6 +23,8 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const profile = await getCurrentProfile();
   if (!profile) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
 
