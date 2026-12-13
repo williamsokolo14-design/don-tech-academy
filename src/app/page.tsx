@@ -175,7 +175,7 @@ export default function HomePage() {
                     <span className="rounded-full bg-white/[0.06] px-3 py-2">{programme.level}</span>
                     <span className="rounded-full bg-white/[0.06] px-3 py-2">{programme.duration}</span>
                   </div>
-                  <span className="mt-7 inline-flex items-center gap-2 text-xs font-bold text-academy-gold transition group-hover:gap-3">Programme details <ArrowRight size={14} /></span>
+                  <Link href="/programmes" className="mt-7 inline-flex items-center gap-2 text-xs font-bold text-academy-gold transition group-hover:gap-3">Explore published courses <ArrowRight size={14} /></Link>
                 </article>
               );
             })}
