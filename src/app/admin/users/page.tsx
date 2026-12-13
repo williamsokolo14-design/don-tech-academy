@@ -2,6 +2,8 @@ import Link from "next/link";
 import { requireRole } from "@/lib/auth/authorization";
 import { UserManager } from "@/components/admin/user-manager";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminUsersPage() {
   await requireRole(["super_admin"]);
   return (
