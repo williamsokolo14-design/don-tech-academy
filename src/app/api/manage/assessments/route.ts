@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 import { authorizeApi } from "@/lib/auth/api-authorization";
 
 export const runtime = "nodejs";
@@ -27,6 +28,8 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const access = await authorizeApi(["super_admin", "instructor"]);
   if (access.response) return access.response;
   let body: unknown;
