@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { authorizeApi } from "@/lib/auth/api-authorization";
 import { db } from "@/lib/db";
+import { requireSameOrigin } from "@/lib/security/request-origin";
 
 export async function POST(request: Request) {
+  const originError = requireSameOrigin(request);
+  if (originError) return originError;
   const { profile, response } = await authorizeApi(["super_admin"]);
   if (response || !profile) return response;
 
