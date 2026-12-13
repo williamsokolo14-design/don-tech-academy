@@ -38,9 +38,9 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#090909] px-5 py-12 text-[#f5f0e6]">
-      <section className="w-full max-w-md rounded-3xl border border-white/10 bg-[#111] p-8 shadow-2xl">
+      <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111] p-5 shadow-2xl sm:rounded-3xl sm:p-8">
         <Link href="/" className="text-xs font-bold tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link>
-        <h1 className="mt-8 text-3xl font-black">Welcome back.</h1>
+        <h1 className="mt-6 text-2xl font-black sm:mt-8 sm:text-3xl">Welcome back.</h1>
         <p className="mt-2 text-sm text-white/50">Sign in to continue your learning journey.</p>
         <form onSubmit={submit} className="mt-8 space-y-5">
           <label className="block text-sm text-white/70">Email address
