@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { MobileMenu } from "@/components/navigation/mobile-menu";
 import { getCurrentProfile } from "@/lib/auth/authorization";
 import {
   ArrowRight,
@@ -69,6 +70,8 @@ export default async function HomePage() {
             <a href="#about" className="transition hover:text-academy-gold">Why learn with us</a>
             <a href="#how-it-works" className="transition hover:text-academy-gold">How it works</a>
           </nav>
+
+          <MobileMenu items={[{ href: "#programmes", label: "Programmes" }, { href: "#about", label: "Why learn with us" }, { href: "#how-it-works", label: "How it works" }, { href: "/programmes", label: "Explore courses" }]} />
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
             {profile ? (
