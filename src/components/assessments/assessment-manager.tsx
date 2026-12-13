@@ -67,14 +67,14 @@ export function AssessmentManager() {
     } catch (e) { setError(e instanceof Error ? e.message : "Request failed."); }
   }
 
-  return <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-6xl">
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><Link href="/dashboard" className="text-xs text-white/50">Dashboard</Link><SignOutButton /></div></header>
-    <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">ASSESSMENT WORKSPACE</p><h1 className="mt-3 text-4xl font-black">Quizzes & examinations</h1>
+  return <main className="min-h-screen bg-[#090909] px-4 py-6 text-[#f5f0e6] sm:px-5 sm:py-10"><div className="mx-auto max-w-6xl">
+    <header className="flex flex-col items-start justify-between gap-4 border-b sm:flex-row sm:items-center border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex flex-wrap items-center gap-3"><Link href="/dashboard" className="text-xs text-white/50">Dashboard</Link><SignOutButton /></div></header>
+    <p className="mt-8 text-xs sm:mt-12 font-bold tracking-[0.2em] text-[#d6ad55]">ASSESSMENT WORKSPACE</p><h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Quizzes & examinations</h1>
     <p className="mt-3 max-w-2xl text-sm leading-7 text-white/50">Create assessments for courses assigned to you. Draft assessments remain private until published.</p>
     {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
     {notice && <p role="status" className="mt-6 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm text-emerald-300">{notice}</p>}
-    <div className="mt-9 grid gap-7 lg:grid-cols-[0.9fr_1.1fr]">
-      <form onSubmit={createAssessment} className="space-y-4 rounded-2xl border border-white/10 bg-[#111] p-6">
+    <div className="mt-7 grid gap-4 sm:mt-9 sm:gap-7 lg:grid-cols-[0.9fr_1.1fr]">
+      <form onSubmit={createAssessment} className="min-w-0 space-y-4 rounded-2xl border border-white/10 bg-[#111] p-4 sm:p-6">
         <h2 className="text-xl font-bold">Create assessment</h2>
         <input name="title" required minLength={3} maxLength={180} placeholder="Assessment title" className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" />
         <select name="courseId" required value={courseId} onChange={e => setCourseId(e.target.value)} className="w-full rounded-xl border border-white/10 bg-black px-4 py-3 text-sm"><option value="">Select course</option>{courses.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}</select>
