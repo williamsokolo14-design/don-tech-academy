@@ -28,18 +28,28 @@ DON TECH ACADEMY is a mobile-responsive learning management platform for technol
 - Cloudflare Stream for hosted video
 - PDF generation with pdf-lib
 
-## Important implementation status
+## Infrastructure status (13 December 2026)
 
-Code and API routes have been committed for the product areas above, but the repository is **not yet production-ready**. The following are external setup and verification gates, not completed actions:
+- Dedicated Neon project: `don-tech-academy` (`round-term-00708619`), owned by the Don Tech organization, in AWS eu-central-1.
+- Production branch: `production` (`br-fancy-tooth-bgz69e2s`).
+- Database: `don_tech_academy`.
+- Neon Managed Auth (Better Auth) is enabled. The Render preview origin is allowlisted; localhost is disabled on the production branch.
+- SQL migrations `001` through `007` were tested on an isolated validation branch and applied to the production branch. The expected academy tables are present.
+- Render service: https://don-tech-academy.onrender.com. Latest environment-configured deployment completed with status `live`.
+- Render has the pooled `DATABASE_URL`, `NEON_AUTH_BASE_URL`, and the existing cookie secret configured. Secrets are not stored in this repository.
 
-- Create a dedicated Neon project/branch for this academy, enable Neon Auth, and configure the application environment variables.
-- Apply SQL migrations `001` through `007` in numeric order using a direct, non-pooled database connection.
+## Remaining launch gates
+
+The codebase and core database are not yet proof of a production-ready academy. These external setup and verification tasks remain:
+
+- Complete a real registration, email-verification, sign-in, password-reset, and profile-provisioning test. The shared Neon email sender is currently configured; production-grade custom SMTP should be configured before public launch.
+- Register the academy owner account and grant its first super-admin role through the documented owner-controlled database procedure.
 - Configure Cloudflare Stream and test real uploads, processing, and signed playback.
 - Configure a private S3-compatible bucket, CORS, signed resource uploads/downloads, and pending-upload cleanup.
-- Configure Paystack test credentials and complete end-to-end test payments and webhook verification.
-- Run `npm ci`, lint, TypeScript checks, production build, and browser/security tests successfully on the latest commit. The package lockfile is committed and CI is configured.
-- Deploy to a hosting provider and configure the production domain and secrets.
-- Complete live instructor/student authorization tests, operational monitoring, backups, privacy/legal policies, and independent production security review.
+- Configure Paystack test credentials and complete end-to-end test payments and webhook verification. Do not enable live payments before testing.
+- Run browser-level functional tests, authorization tests, and an independent production security review.
+- Configure monitoring, backups and a tested restore procedure, privacy/legal policies, and operational support.
+- Integrate the saved official DON TECH metallic circuit logo into the site assets and app icon.
 
 No real service credentials belong in this repository. Do not reuse any DON SENTINEL database or credentials. Never commit secrets or paste them into chat.
 
@@ -50,7 +60,7 @@ Requires Node.js 20.9 or later.
 1. Clone this repository.
 2. Run `npm ci` to install the exact versions in the committed lockfile.
 3. Copy `.env.example` to `.env.local`.
-4. Configure a dedicated Neon project and the required environment variables.
+4. Use a separate development branch/database and configure the required environment variables.
 5. Apply migrations from `docs/database` in numeric order.
 6. Run `npm run dev`.
 
