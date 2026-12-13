@@ -19,7 +19,7 @@ export default async function super_adminDashboardPage() {
     <main className="min-h-screen bg-[#090909] px-4 py-6 text-[#f5f0e6] sm:px-5 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-col items-start justify-between gap-4 border-b sm:flex-row sm:items-center border-white/10 pb-6">
-          <Link href="/" aria-label="DON TECH ACADEMY home" className="inline-flex items-center"><Image src="/don-tech-logo.png" alt="DON TECH original metallic circuit logo" width={400} height={200} className="h-14 w-28 object-contain" /><span className="ml-1 text-[9px] font-bold tracking-[0.2em] text-[#d6ad55]">ACADEMY</span></Link>
+          <Link href="/" aria-label="DON TECH ACADEMY home" className="inline-flex items-center"><Image src="/don-tech-logo.png" alt="DON TECH original metallic circuit logo" width={400} height={200} className="h-14 w-28 object-contain" unoptimized /><span className="ml-1 text-[9px] font-bold tracking-[0.2em] text-[#d6ad55]">ACADEMY</span></Link>
           <div className="flex items-center gap-3"><MobileMenu label="Admin navigation" items={[{ href: "/admin", label: "Dashboard" }, { href: "/admin/catalog", label: "Programmes & courses" }, { href: "/admin/users", label: "Users" }, { href: "/admin/enrolments", label: "Enrolments" }, { href: "/admin/assessments", label: "Assessments" }, { href: "/admin/reviews", label: "Written reviews" }, { href: "/admin/certificates", label: "Certificates" }, { href: "/admin/announcements", label: "Announcements" }, { href: "/admin/payments", label: "Payments" }]} /><SignOutButton /></div>
         </header>
         <section className="mt-8 sm:mt-14">
