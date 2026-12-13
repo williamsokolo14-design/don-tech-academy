@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { requireRole } from "@/lib/auth/authorization";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 
@@ -10,7 +11,7 @@ export default async function instructorDashboardPage() {
     <main className="min-h-screen bg-[#090909] px-4 py-6 text-[#f5f0e6] sm:px-5 sm:py-10">
       <div className="mx-auto max-w-6xl">
         <header className="flex flex-col items-start justify-between gap-4 border-b sm:flex-row sm:items-center border-white/10 pb-6">
-          <Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link>
+          <Link href="/" aria-label="DON TECH ACADEMY home" className="inline-flex items-center"><Image src="/don-tech-logo.png" alt="DON TECH original metallic circuit logo" width={400} height={200} className="h-14 w-28 object-contain" /><span className="ml-1 text-[9px] font-bold tracking-[0.2em] text-[#d6ad55]">ACADEMY</span></Link>
           <div className="flex flex-wrap items-center gap-3"><Link href="/announcements" className="text-xs text-white/50">Announcements</Link><Link href="/notifications" className="text-xs text-white/50">Notifications</Link><SignOutButton /></div>
         </header>
         <section className="mt-8 sm:mt-14">

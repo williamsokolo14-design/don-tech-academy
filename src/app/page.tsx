@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { getCurrentProfile } from "@/lib/auth/authorization";
 import {
   ArrowRight,
   BookOpen,
@@ -49,19 +51,17 @@ const benefits = [
   "Certificates after programme requirements are met"
 ];
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const profile = await getCurrentProfile();
   return (
     <main className="min-h-screen overflow-hidden bg-academy-ink text-academy-cream">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-5 sm:py-4 lg:px-8">
-          <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-3" aria-label="DON TECH ACADEMY home">
-            <span className="flex h-9 w-9 shrink-0 items-center sm:h-10 sm:w-10 justify-center rounded-xl border border-academy-gold/50 bg-academy-gold/10 text-lg font-black text-academy-gold">
-              D
-            </span>
-            <span>
-              <span className="block text-xs font-black tracking-[0.15em] sm:text-sm sm:tracking-[0.2em]">DON TECH</span>
-              <span className="block text-[9px] tracking-[0.32em] text-academy-gold">ACADEMY</span>
-            </span>
+          <Link href={profile ? "/dashboard" : "/"} className="flex min-w-0 shrink items-center gap-2 sm:gap-3" aria-label="DON TECH ACADEMY home">
+            <Image src="/don-tech-logo.png" alt="DON TECH original metallic circuit logo" width={400} height={200} priority className="h-12 w-24 object-contain sm:h-14 sm:w-28" />
+            <span className="hidden text-[9px] font-bold tracking-[0.28em] text-academy-gold sm:block">ACADEMY</span>
           </Link>
 
           <nav className="hidden items-center gap-8 text-sm text-white/70 md:flex">
@@ -71,15 +71,15 @@ export default function HomePage() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-3">
-            <Link href="/login" className="rounded-full px-2 py-2 text-[11px] text-white/75 transition hover:text-academy-gold sm:px-4 sm:text-sm">
-              Sign in
-            </Link>
-            <Link href="/register" className="inline-flex min-h-10 items-center rounded-full border border-academy-gold/60 px-3 py-2 text-[11px] font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:px-4 sm:text-sm">
-              Sign up
-            </Link>
-            <Link href="/programmes" className="hidden items-center gap-2 rounded-full bg-academy-gold px-5 py-2.5 text-xs font-bold text-black transition hover:bg-[#e6c477] sm:inline-flex">
-              Explore courses <ArrowRight size={15} />
-            </Link>
+            {profile ? (
+              <Link href="/dashboard" className="rounded-full border border-academy-gold/60 px-3 py-2 text-[11px] font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:px-4 sm:text-sm">My dashboard</Link>
+            ) : (
+              <>
+                <Link href="/login" className="rounded-full px-2 py-2 text-[11px] text-white/75 transition hover:text-academy-gold sm:px-4 sm:text-sm">Sign in</Link>
+                <Link href="/register" className="inline-flex min-h-10 items-center rounded-full border border-academy-gold/60 px-3 py-2 text-[11px] font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:px-4 sm:text-sm">Sign up</Link>
+              </>
+            )}
+            <Link href="/programmes" className="hidden items-center gap-2 rounded-full bg-academy-gold px-5 py-2.5 text-xs font-bold text-black transition hover:bg-[#e6c477] sm:inline-flex">Explore courses <ArrowRight size={15} /></Link>
           </div>
         </div>
       </header>
