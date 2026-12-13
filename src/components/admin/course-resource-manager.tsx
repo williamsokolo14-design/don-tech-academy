@@ -73,12 +73,12 @@ export function CourseResourceManager({ courseId }: { courseId: string }) {
     } finally { setBusy(false); }
   }
 
-  return <section className="mt-10 rounded-2xl border border-white/10 bg-[#111] p-6">
+  return <section className="mt-8 rounded-2xl border border-white/10 bg-[#111] p-4 sm:mt-10 sm:p-6">
     <h2 className="text-xl font-bold">Downloadable resources</h2>
     <p className="mt-2 text-xs leading-6 text-white/45">Upload private course documents up to 50 MB. Files are stored outside the database and delivered through short-lived signed download links.</p>
     {error && <p role="alert" className="mt-4 text-sm text-red-300">{error}</p>}
     {notice && <p role="status" className="mt-4 text-sm text-emerald-300">{notice}</p>}
-    <form onSubmit={upload} className="mt-5 grid gap-3 md:grid-cols-2">
+    <form onSubmit={upload} className="mt-5 grid gap-3 sm:grid-cols-2">
       <input name="title" required minLength={2} maxLength={180} placeholder="Resource title" className="rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" />
       <input name="description" maxLength={2000} placeholder="Description (optional)" className="rounded-xl border border-white/10 bg-black px-4 py-3 text-sm" />
       <input type="file" required accept=".pdf,.txt,.md,.csv,.zip,.png,.jpg,.jpeg,.doc,.docx,.xls,.xlsx,.ppt,.pptx" onChange={e => setFile(e.target.files?.[0] || null)} className="block w-full text-xs text-white/60 file:mr-3 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-xs file:text-white" />
