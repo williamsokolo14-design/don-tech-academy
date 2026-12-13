@@ -70,11 +70,14 @@ export default function HomePage() {
             <a href="#how-it-works" className="transition hover:text-academy-gold">How it works</a>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link href="/login" className="hidden rounded-full px-4 py-2 text-sm text-white/75 transition hover:text-academy-gold sm:inline-flex">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link href="/login" className="rounded-full px-2 py-2 text-xs text-white/75 transition hover:text-academy-gold sm:px-4 sm:text-sm">
               Sign in
             </Link>
-            <Link href="/programmes" className="inline-flex items-center gap-2 rounded-full bg-academy-gold px-5 py-2.5 text-xs font-bold text-black transition hover:bg-[#e6c477]">
+            <Link href="/register" className="inline-flex items-center rounded-full border border-academy-gold/60 px-3 py-2 text-xs font-bold text-academy-gold transition hover:bg-academy-gold/10 sm:px-4 sm:text-sm">
+              Sign up
+            </Link>
+            <Link href="/programmes" className="hidden items-center gap-2 rounded-full bg-academy-gold px-5 py-2.5 text-xs font-bold text-black transition hover:bg-[#e6c477] sm:inline-flex">
               Explore courses <ArrowRight size={15} />
             </Link>
           </div>
