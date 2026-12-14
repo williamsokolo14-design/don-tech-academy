@@ -81,7 +81,7 @@ export default async function HomePage() {
               </>
             )}
             <Link href="/programmes" className="hidden items-center gap-2 rounded-full bg-academy-gold px-5 py-2.5 text-xs font-bold text-black transition hover:bg-[#e6c477] sm:inline-flex">Explore courses <ArrowRight size={15} /></Link>
-            <MobileMenu mobileOnly items={[...(profile ? [{ href: "/dashboard", label: "My dashboard" }] : []), { href: "#programmes", label: "Programmes" }, { href: "#about", label: "Why learn with us" }, { href: "#how-it-works", label: "How it works" }, { href: "/programmes", label: "Explore courses" }, ...(!profile ? [{ href: "/login", label: "Sign in" }, { href: "/register", label: "Sign up" }] : [])]} />
+            <MobileMenu mobileOnly showSignOut={!!profile} items={[...(profile ? [{ href: "/dashboard", label: "My dashboard" }] : []), { href: "#programmes", label: "Programmes" }, { href: "#about", label: "Why learn with us" }, { href: "#how-it-works", label: "How it works" }, { href: "/programmes", label: "Explore courses" }, ...(!profile ? [{ href: "/login", label: "Sign in" }, { href: "/register", label: "Sign up" }] : [])]} />
           </div>
         </div>
       </header>
