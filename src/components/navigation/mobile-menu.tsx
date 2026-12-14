@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 
 export type MenuItem = { href: string; label: string };
 
@@ -16,6 +17,9 @@ export function MobileMenu({ items, label = "Menu" }: { items: MenuItem[]; label
             {item.label}
           </Link>
         ))}
+        <div className="mt-2 border-t border-white/10 px-2 pt-3">
+          <SignOutButton />
+        </div>
       </nav>
     </details>
   );
