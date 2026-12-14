@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { MobileMenu } from "@/components/navigation/mobile-menu";
 
 type Eligible = { enrolment_id: string; student_name: string; student_email: string; course_title: string; completed_at: string | null };
 type Certificate = { id: string; certificate_number: string; verification_code: string; student_name_snapshot: string; course_title_snapshot: string; issued_at: string; revoked_at: string | null; student_email: string };
@@ -51,7 +51,7 @@ export function AdminCertificateManager() {
   }
 
   return <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-6xl">
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex gap-4"><Link href="/admin" className="text-xs text-white/50">Dashboard</Link><SignOutButton /></div></header>
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><MobileMenu label="Account navigation" items={[{href:"/admin",label:"Dashboard"},{href:"/admin/certificates",label:"Certificates"},{href:"/admin/reviews",label:"Assessment reviews"}]} /></div></header>
     <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">ACADEMY ADMINISTRATION</p><h1 className="mt-3 text-4xl font-black">Certificates</h1><p className="mt-3 text-sm text-white/50">Issue certificates only after a course enrolment has been marked completed.</p>
     {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}{notice && <p role="status" className="mt-6 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm text-emerald-300">{notice}</p>}
     <section className="mt-10"><h2 className="text-xl font-bold">Eligible completed courses</h2><div className="mt-4 space-y-3">{eligible.map(e => <article key={e.enrolment_id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#111] p-5"><div><h3 className="font-semibold">{e.student_name}</h3><p className="mt-1 text-xs text-white/45">{e.student_email} · {e.course_title}</p></div><button disabled={busy === e.enrolment_id} onClick={() => issue(e.enrolment_id)} className="rounded-full bg-[#d6ad55] px-5 py-3 text-xs font-bold text-black disabled:opacity-50">{busy === e.enrolment_id ? "Issuing..." : "Issue certificate"}</button></article>)}{!eligible.length && <p className="rounded-xl border border-white/10 bg-[#111] p-5 text-sm text-white/45">No completed enrolments are awaiting certificates.</p>}</div></section>
