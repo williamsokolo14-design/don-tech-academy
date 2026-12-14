@@ -25,7 +25,7 @@ export async function GET(_request: Request, context: Context) {
   const attempt = result.rows[0];
   if (attempt.status !== "graded") {
     return NextResponse.json(
-      { error: "Your assessment has been submitted and is awaiting final review. Results will appear here once all written answers have been graded." },
+      { pendingReview: true, message: "Your assessment has been submitted and is awaiting final review. Results will appear here once all written answers have been graded." },
       { status: 202 }
     );
   }
