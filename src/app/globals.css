@@ -41,9 +41,21 @@ button { cursor: pointer; }
 
 @media (max-width: 640px) {
   body { font-size: 15px; }
-  main { max-width: 100%; padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }\n  h1 { font-size: clamp(1.75rem, 7vw, 2.5rem) !important; line-height: 1.12 !important; }\n  h2 { overflow-wrap: anywhere; }\n  input, select, textarea { min-height: 44px; }\n  textarea { min-height: 100px; }\n  button { min-height: 40px; }\n  article, section, form { min-width: 0; }\n  [class*="grid-cols-"] { min-width: 0; }\n  [class*="overflow-hidden"] { min-width: 0; }\n  pre { max-width: 100%; overflow-x: auto; }
-  h1 { overflow-wrap: anywhere; }
-  table { display: block; width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  main {
+    max-width: 100%;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+  h1 { font-size: clamp(1.75rem, 7vw, 2.5rem) !important; line-height: 1.12 !important; overflow-wrap: anywhere; }
+  h2 { overflow-wrap: anywhere; }
+  input, select, textarea { min-height: 44px; }
+  textarea { min-height: 100px; }
+  button { min-height: 40px; }
+  article, section, form { min-width: 0; }
+  [class*="grid-cols-"] { min-width: 0; }
+  [class*="overflow-hidden"] { min-width: 0; }
+  pre, table { max-width: 100%; overflow-x: auto; }
+  table { display: block; width: 100%; -webkit-overflow-scrolling: touch; }
   pre, code { overflow-wrap: anywhere; }
 }
 
