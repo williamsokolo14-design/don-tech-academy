@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { MobileMenu } from "@/components/navigation/mobile-menu";
 
 type Course = { id: string; title: string; modules: { id: string; title: string }[] };
 type Assessment = { id: string; title: string; course_title: string; kind: string; status: string; question_count: number };
 
-export function AssessmentManager() {
+export function AssessmentManager({ role }: { role: "admin" | "instructor" }) {
   const [courses, setCourses] = useState<Course[]>([]);
   const [assessments, setAssessments] = useState<Assessment[]>([]);
   const [selected, setSelected] = useState("");
@@ -68,7 +68,7 @@ export function AssessmentManager() {
   }
 
   return <main className="min-h-screen bg-[#090909] px-4 py-6 text-[#f5f0e6] sm:px-5 sm:py-10"><div className="mx-auto max-w-6xl">
-    <header className="flex flex-col items-start justify-between gap-4 border-b sm:flex-row sm:items-center border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex flex-wrap items-center gap-3"><Link href="/dashboard" className="text-xs text-white/50">Dashboard</Link><SignOutButton /></div></header>
+    <header className="flex flex-col items-start justify-between gap-4 border-b sm:flex-row sm:items-center border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><MobileMenu label="Account navigation" items={role === "admin" ? [{href:"/admin",label:"Dashboard"},{href:"/admin/catalog",label:"Course catalogue"},{href:"/admin/enrolments",label:"Enrolments"},{href:"/admin/reviews",label:"Written answer grading"},{href:"/admin/approvals",label:"Result approvals"},{href:"/admin/certificates",label:"Certificates"}] : [{href:"/instructor",label:"Dashboard"},{href:"/instructor/courses",label:"Assigned courses"},{href:"/instructor/reviews",label:"Written answer grading"}]} /></header>
     <p className="mt-8 text-xs sm:mt-12 font-bold tracking-[0.2em] text-[#d6ad55]">ASSESSMENT WORKSPACE</p><h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Quizzes & examinations</h1>
     <p className="mt-3 max-w-2xl text-sm leading-7 text-white/50">Create assessments for courses assigned to you. Draft assessments remain private until published.</p>
     {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
