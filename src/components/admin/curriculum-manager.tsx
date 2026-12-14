@@ -109,7 +109,7 @@ export function CurriculumManager({ courseId, courseTitle, basePath = "/admin" }
 
   return (
     <main className="min-h-screen bg-[#090909] px-4 py-6 text-[#f5f0e6] sm:px-5 sm:py-10"><div className="mx-auto max-w-5xl">
-      <header className="flex flex-col items-start justify-between gap-4 border-b sm:flex-row sm:items-center border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><MobileMenu label="Account navigation" items={menuItems} /></header>
+      <header className="flex items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><MobileMenu label="Account navigation" items={menuItems} /></header>
       <p className="mt-8 text-xs sm:mt-12 font-bold tracking-[0.2em] text-[#d6ad55]">CURRICULUM EDITOR</p><h1 className="mt-3 break-words text-3xl font-black leading-tight sm:text-4xl">{courseTitle}</h1>
       {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
       <div className="mt-7 grid gap-4 sm:mt-10 sm:gap-6 md:grid-cols-2">
