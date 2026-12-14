@@ -2,7 +2,7 @@
 
 ## Implemented in the repository
 - Certificate records tied to a completed course enrolment.
-- Super-admin issuance workflow; server reads student/course names from trusted database records.
+- Completed enrolments automatically appear in the super-admin approval queue. Admin approval creates the certificate record and verification credentials; the private PDF is generated on download.
 - Unique certificate number and cryptographically random verification code.
 - Snapshot of the learner and course names at issuance time.
 - Student certificate wallet.
@@ -28,7 +28,7 @@
 - `pdf-lib` was added to `package.json`. Dependencies have not been installed and no package lock has been generated in this workflow.
 
 ## Verification boundary / remaining work
-- No live academy database is connected and no migrations have been applied.
+- The `certificates` table is present in the Neon `don-tech-academy` production branch. Full live PDF download and public verification tests remain outstanding.
 - No TypeScript check, lint, production build, PDF rendering test, browser test or end-to-end test has been run.
 - Certificate issuance currently requires a super administrator to issue each certificate manually.
 - Automated issuance after course completion is not implemented.
