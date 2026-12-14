@@ -3,7 +3,7 @@ import { SignOutButton } from "@/components/auth/sign-out-button";
 
 export type MenuItem = { href: string; label: string };
 
-export function MobileMenu({ items, label = "Menu", mobileOnly = false }: { items: MenuItem[]; label?: string; mobileOnly?: boolean }) {
+export function MobileMenu({ items, label = "Menu", mobileOnly = false, showSignOut = true }: { items: MenuItem[]; label?: string; mobileOnly?: boolean; showSignOut?: boolean }) {
   return (
     <details className={mobileOnly ? "relative md:hidden" : "relative"}>
       <summary aria-label={label} aria-haspopup="true" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl border border-white/15 text-[#d6ad55] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ad55] [&::-webkit-details-marker]:hidden">
