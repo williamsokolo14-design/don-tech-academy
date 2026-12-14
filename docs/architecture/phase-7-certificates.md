@@ -2,7 +2,9 @@
 
 ## Implemented in the repository
 - Certificate records tied to a completed course enrolment.
-- Completed enrolments automatically appear in the super-admin approval queue. Admin approval creates the certificate record and verification credentials; the private PDF is generated on download.
+- Course completion automatically creates a `certificate_drafts` record through a database trigger, preserving student/course name snapshots.
+- Super-admins can preview a clearly watermarked draft PDF, then approve and issue the official certificate.
+- Approval creates the certificate record and verification credentials; the private final PDF is generated on download.
 - Unique certificate number and cryptographically random verification code.
 - Snapshot of the learner and course names at issuance time.
 - Student certificate wallet.
@@ -26,6 +28,10 @@
 ## Migration and dependency
 - Apply `docs/database/004_certificates.sql` after migrations 001, 002 and 003.
 - `pdf-lib` was added to `package.json`. Dependencies have not been installed and no package lock has been generated in this workflow.
+
+## Migration and verification
+- `006_certificate_drafts.sql` adds the draft queue, completion trigger, and backfill for completed enrolments. It was tested on an isolated Neon child branch, including both status-transition and insert-trigger paths, then applied to the Neon `don-tech-academy` production branch on 2026-12-14.
+- Production currently has no completed enrolments or issued certificates, so live certificate issuance, PDF download, and public verification could not be end-to-end exercised.
 
 ## Verification boundary / remaining work
 - The `certificates` table is present in the Neon `don-tech-academy` production branch. Full live PDF download and public verification tests remain outstanding.
