@@ -7,7 +7,8 @@ import { MobileMenu } from "@/components/navigation/mobile-menu";
 type Module = { id: string; title: string; description: string; position: number };
 type Lesson = { id: string; title: string; summary: string; position: number; status: string; duration_seconds: number | null; is_preview: boolean };
 
-export function CurriculumManager({ courseId, courseTitle, basePath = "/admin" }: { courseId: string; courseTitle: string; basePath?: "/admin" | "/instructor" }) {\n  const menuItems = basePath === "/admin" ? [{href:"/admin",label:"Dashboard"},{href:"/admin/catalog",label:"Course catalogue"},{href:"/admin/enrolments",label:"Enrolments"},{href:"/admin/assessments",label:"Assessments"},{href:"/admin/reviews",label:"Written answer grading"},{href:"/admin/approvals",label:"Result approvals"},{href:"/admin/certificates",label:"Certificates"}] : [{href:"/instructor",label:"Dashboard"},{href:"/instructor/courses",label:"Assigned courses"},{href:"/instructor/assessments",label:"Assessments"},{href:"/instructor/reviews",label:"Written answer grading"}];
+export function CurriculumManager({ courseId, courseTitle, basePath = "/admin" }: { courseId: string; courseTitle: string; basePath?: "/admin" | "/instructor" }) {
+  const menuItems = basePath === "/admin" ? [{href:"/admin",label:"Dashboard"},{href:"/admin/catalog",label:"Course catalogue"},{href:"/admin/enrolments",label:"Enrolments"},{href:"/admin/assessments",label:"Assessments"},{href:"/admin/reviews",label:"Written answer grading"},{href:"/admin/approvals",label:"Result approvals"},{href:"/admin/certificates",label:"Certificates"}] : [{href:"/instructor",label:"Dashboard"},{href:"/instructor/courses",label:"Assigned courses"},{href:"/instructor/assessments",label:"Assessments"},{href:"/instructor/reviews",label:"Written answer grading"}];
   const [modules, setModules] = useState<Module[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [error, setError] = useState("");
