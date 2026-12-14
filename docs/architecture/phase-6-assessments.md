@@ -23,8 +23,10 @@
 - Instructors can only author/review assessments for courses assigned to them.
 - Written grading validates awarded points against the question's maximum and records the reviewer.
 
-## Migration
-Apply `docs/database/003_assessments.sql` after migrations 001 and 002 on the academy's dedicated PostgreSQL database. This migration has not been applied to a live database in this project.
+## Migrations
+- `003_assessments.sql` and its assessment tables are present in the Neon `don-tech-academy` production branch.
+- `005_assessment_result_approval.sql` adds `approved_at` / `approved_by`, preserves previously graded results, and creates the administrator approval queue. It was applied and verified on the Neon production branch on 2026-12-14.
+- The migration was first tested on an isolated child branch. A manual Neon snapshot was created before applying it to the production branch.
 
 ## Remaining work / verification boundary
 - No dependency installation, typecheck, lint, production build, browser test, or database integration test has been run.
