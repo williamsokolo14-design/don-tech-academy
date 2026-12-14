@@ -6,7 +6,7 @@ export type MenuItem = { href: string; label: string };
 export function MobileMenu({ items, label = "Menu", mobileOnly = false, showSignOut = true }: { items: MenuItem[]; label?: string; mobileOnly?: boolean; showSignOut?: boolean }) {
   return (
     <details className={mobileOnly ? "relative md:hidden" : "relative"}>
-      <summary aria-label={label} aria-haspopup="true" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl border border-white/15 text-[#d6ad55] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ad55] [&::-webkit-details-marker]:hidden">
+      <summary aria-label={label} aria-haspopup="true" className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-white/15 text-[#d6ad55] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6ad55] [&::-webkit-details-marker]:hidden">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d="M4 6h16M4 12h16M4 18h16" />
         </svg>
