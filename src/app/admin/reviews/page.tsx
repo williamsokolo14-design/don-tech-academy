@@ -5,5 +5,5 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminAssessmentReviewsPage() {
   await requireRole(["super_admin"]);
-  return <AssessmentReviewManager />;
+  return <AssessmentReviewManager role="admin" />;
 }
