@@ -18,18 +18,16 @@ export async function GET() {
       ORDER BY cert.issued_at DESC
       LIMIT 250`
   );
-  const eligible = await db.query(
-    `SELECT e.id AS enrolment_id, p.full_name AS student_name, p.email AS student_email,
-            c.title AS course_title, e.completed_at
-       FROM enrolments e
-       JOIN profiles p ON p.id = e.student_id
-       JOIN courses c ON c.id = e.course_id
-       LEFT JOIN certificates cert ON cert.enrolment_id = e.id
-      WHERE e.status = 'completed' AND cert.id IS NULL
-      ORDER BY e.completed_at DESC NULLS LAST
+  const drafts = await db.query(
+    `SELECT d.id AS draft_id, d.enrolment_id, d.student_id, d.course_id,
+            d.student_name_snapshot AS student_name,
+            d.course_title_snapshot AS course_title, d.completed_at, d.created_at
+       FROM certificate_drafts d
+      WHERE d.status = 'pending'
+      ORDER BY d.completed_at DESC
       LIMIT 250`
   );
-  return NextResponse.json({ certificates: result.rows, eligibleEnrolments: eligible.rows });
+  return NextResponse.json({ certificates: result.rows, pendingDrafts: drafts.rows });
 }
 
 export async function POST(request: NextRequest) {
@@ -41,38 +39,39 @@ export async function POST(request: NextRequest) {
   try { body = await request.json(); } catch {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
-  const enrolmentId = (body as Record<string, unknown>)?.enrolmentId;
-  if (typeof enrolmentId !== "string" || !/^[0-9a-f-]{36}$/i.test(enrolmentId)) {
-    return NextResponse.json({ error: "A valid completed enrolment ID is required." }, { status: 400 });
+  const draftId = (body as Record<string, unknown>)?.draftId;
+  if (typeof draftId !== "string" || !/^[0-9a-f-]{36}$/i.test(draftId)) {
+    return NextResponse.json({ error: "A valid certificate draft ID is required." }, { status: 400 });
   }
 
   const client = await db.connect();
   try {
     await client.query("BEGIN");
-    const enrolment = await client.query(
-      `SELECT e.id, e.student_id, e.course_id, e.status,
-              p.full_name, c.title AS course_title
-         FROM enrolments e
-         JOIN profiles p ON p.id = e.student_id
-         JOIN courses c ON c.id = e.course_id
-        WHERE e.id = $1
-        FOR UPDATE OF e`,
-      [enrolmentId]
+    const draftResult = await client.query(
+      `SELECT d.id, d.enrolment_id, d.student_id, d.course_id,
+              d.student_name_snapshot, d.course_title_snapshot, d.status,
+              e.status AS enrolment_status
+         FROM certificate_drafts d
+         JOIN enrolments e ON e.id = d.enrolment_id
+        WHERE d.id = $1
+        FOR UPDATE OF d, e`,
+      [draftId]
     );
-    const row = enrolment.rows[0];
-    if (!row) {
+    const draft = draftResult.rows[0];
+    if (!draft) {
       await client.query("ROLLBACK");
-      return NextResponse.json({ error: "Enrolment not found." }, { status: 404 });
+      return NextResponse.json({ error: "Certificate draft not found." }, { status: 404 });
     }
-    if (row.status !== "completed") {
+    if (draft.status !== "pending" || draft.enrolment_status !== "completed") {
       await client.query("ROLLBACK");
-      return NextResponse.json({ error: "Certificates can only be issued for completed courses." }, { status: 409 });
+      return NextResponse.json({ error: "Only pending drafts for completed courses can be approved." }, { status: 409 });
     }
-    const existing = await client.query("SELECT id FROM certificates WHERE enrolment_id = $1", [enrolmentId]);
+    const existing = await client.query("SELECT id FROM certificates WHERE enrolment_id = $1", [draft.enrolment_id]);
     if (existing.rowCount) {
       await client.query("ROLLBACK");
       return NextResponse.json({ error: "A certificate has already been issued for this enrolment." }, { status: 409 });
     }
+
     const year = new Date().getUTCFullYear();
     const certificateNumber = `DTA-${year}-${randomBytes(5).toString("hex").toUpperCase()}`;
     const verificationCode = randomBytes(24).toString("hex").toUpperCase();
@@ -82,19 +81,25 @@ export async function POST(request: NextRequest) {
          student_name_snapshot, course_title_snapshot, issued_by)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
        RETURNING id, certificate_number, verification_code, issued_at`,
-      [row.id, row.student_id, row.course_id, certificateNumber, verificationCode,
-       row.full_name, row.course_title, access.profile!.id]
+      [draft.enrolment_id, draft.student_id, draft.course_id, certificateNumber, verificationCode,
+       draft.student_name_snapshot, draft.course_title_snapshot, access.profile!.id]
+    );
+    await client.query(
+      `UPDATE certificate_drafts
+          SET status = 'issued', certificate_id = $1, updated_at = NOW()
+        WHERE id = $2`,
+      [created.rows[0].id, draftId]
     );
     await client.query(
       `INSERT INTO audit_events (actor_profile_id, action, entity_type, entity_id, after_data)
        VALUES ($1, 'certificate.issued', 'certificate', $2, $3::jsonb)`,
-      [access.profile!.id, created.rows[0].id, JSON.stringify({ certificate_number: certificateNumber, enrolment_id: enrolmentId })]
+      [access.profile!.id, created.rows[0].id, JSON.stringify({ certificate_number: certificateNumber, enrolment_id: draft.enrolment_id, draft_id: draftId })]
     );
     await client.query("COMMIT");
     return NextResponse.json({ certificate: created.rows[0] }, { status: 201 });
   } catch {
     await client.query("ROLLBACK").catch(() => undefined);
-    return NextResponse.json({ error: "Could not issue certificate." }, { status: 500 });
+    return NextResponse.json({ error: "Could not approve and issue certificate." }, { status: 500 });
   } finally {
     client.release();
   }
