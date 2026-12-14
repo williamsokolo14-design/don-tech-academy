@@ -3,5 +3,5 @@ import { AssessmentManager } from "@/components/assessments/assessment-manager";
 
 export default async function AdminAssessmentsPage() {
   await requireRole(["super_admin"]);
-  return <AssessmentManager />;
+  return <AssessmentManager role="admin" />;
 }
