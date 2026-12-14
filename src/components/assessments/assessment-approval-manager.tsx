@@ -43,7 +43,7 @@ export function AssessmentApprovalManager() {
     </header>
     <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">ACADEMY ADMINISTRATION</p>
     <h1 className="mt-3 text-4xl font-black">Final result approvals</h1>
-    <p className="mt-3 max-w-2xl text-sm leading-6 text-white/50">Objective questions are marked automatically. Written answers must be graded first. Only after your approval will the final score and answer review become visible in the student's account.</p>
+    <p className="mt-3 max-w-2xl text-sm leading-6 text-white/50">Objective questions are marked automatically. Written answers must be graded first. Only after your approval will the final score and answer review become visible in the student&apos;s account.</p>
     {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
     {notice && <p role="status" className="mt-6 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm text-emerald-300">{notice}</p>}
     <section className="mt-8 space-y-3">
