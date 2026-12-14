@@ -23,7 +23,12 @@ export async function GET(_request: Request, context: Context) {
   );
   if (!result.rowCount) return NextResponse.json({ error: "Result not found." }, { status: 404 });
   const attempt = result.rows[0];
-  if (attempt.status === "in_progress") return NextResponse.json({ error: "This attempt has not been submitted." }, { status: 409 });
+  if (attempt.status !== "graded") {
+    return NextResponse.json(
+      { error: "Your assessment has been submitted and is awaiting final review. Results will appear here once all written answers have been graded." },
+      { status: 202 }
+    );
+  }
 
   const answers = await db.query(
     `SELECT q.id AS question_id, q.prompt, q.question_type, q.points,
