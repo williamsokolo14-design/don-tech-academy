@@ -7,7 +7,7 @@ import { MobileMenu } from "@/components/navigation/mobile-menu";
 type Review = { attempt_id: string; assessment_title: string; course_title: string; student_name: string; student_email: string; submitted_at: string; pending_written: number };
 type Answer = { question_id: string; prompt: string; question_type: string; max_points: string; response: unknown; awarded_points: string | null; feedback: string; graded_at: string | null };
 
-export function AssessmentReviewManager() {
+export function AssessmentReviewManager({ role }: { role: "admin" | "instructor" }) {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selected, setSelected] = useState("");
   const [answers, setAnswers] = useState<Answer[]>([]);
@@ -53,7 +53,7 @@ export function AssessmentReviewManager() {
   }
 
   return <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-6xl">
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><MobileMenu label="Account navigation" items={[{href:"/dashboard",label:"Dashboard"},{href:"/instructor/assessments",label:"Assessments"},{href:"/instructor/reviews",label:"Written reviews"},{href:"/admin",label:"Admin dashboard"},{href:"/admin/reviews",label:"Admin reviews"}]} /></div></header>
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><MobileMenu label="Account navigation" items={role === "admin" ? [{href:"/admin",label:"Dashboard"},{href:"/admin/assessments",label:"Assessments"},{href:"/admin/reviews",label:"Written reviews"},{href:"/admin/certificates",label:"Certificates"}] : [{href:"/instructor",label:"Dashboard"},{href:"/instructor/assessments",label:"Assessments"},{href:"/instructor/reviews",label:"Written reviews"}]} /></div></header>
     <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">INSTRUCTOR WORKSPACE</p><h1 className="mt-3 text-4xl font-black">Written answer review</h1><p className="mt-3 text-sm text-white/50">Grade short-answer and essay responses for courses assigned to you.</p>
     {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
     {notice && <p role="status" className="mt-6 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm text-emerald-300">{notice}</p>}
