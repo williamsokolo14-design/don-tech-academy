@@ -46,15 +46,15 @@ export function AssessmentReviewManager({ role }: { role: "admin" | "instructor"
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not save grade.");
-      setNotice(data.pendingWrittenReviews ? `Grade saved. ${data.pendingWrittenReviews} written response(s) remain.` : "All written responses have been graded. The final result is now available.");
+      setNotice(data.pendingWrittenReviews ? `Grade saved. ${data.pendingWrittenReviews} written response(s) remain.` : "All written responses have been graded. The final result is awaiting administrator approval before release.");
       await openReview(selected); await load();
     } catch (e) { setError(e instanceof Error ? e.message : "Request failed."); }
     finally { setBusy(""); }
   }
 
   return <main className="min-h-screen bg-[#090909] px-5 py-10 text-[#f5f0e6]"><div className="mx-auto max-w-6xl">
-    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><MobileMenu label="Account navigation" items={role === "admin" ? [{href:"/admin",label:"Dashboard"},{href:"/admin/assessments",label:"Assessments"},{href:"/admin/reviews",label:"Written reviews"},{href:"/admin/certificates",label:"Certificates"}] : [{href:"/instructor",label:"Dashboard"},{href:"/instructor/assessments",label:"Assessments"},{href:"/instructor/reviews",label:"Written reviews"}]} /></div></header>
-    <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">INSTRUCTOR WORKSPACE</p><h1 className="mt-3 text-4xl font-black">Written answer review</h1><p className="mt-3 text-sm text-white/50">Grade short-answer and essay responses for courses assigned to you.</p>
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6"><Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link><div className="flex items-center gap-4"><MobileMenu label="Account navigation" items={role === "admin" ? [{href:"/admin",label:"Dashboard"},{href:"/admin/assessments",label:"Assessments"},{href:"/admin/reviews",label:"Written reviews"},{href:"/admin/approvals",label:"Result approvals"},{href:"/admin/certificates",label:"Certificates"}] : [{href:"/instructor",label:"Dashboard"},{href:"/instructor/assessments",label:"Assessments"},{href:"/instructor/reviews",label:"Written reviews"}]} /></div></header>
+    <p className="mt-12 text-xs font-bold tracking-[0.2em] text-[#d6ad55]">{role === "admin" ? "ACADEMY ADMINISTRATION" : "INSTRUCTOR WORKSPACE"}</p><h1 className="mt-3 text-4xl font-black">Written answer review</h1><p className="mt-3 text-sm text-white/50">Grade short-answer and essay responses for courses assigned to you.</p>
     {error && <p role="alert" className="mt-6 rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">{error}</p>}
     {notice && <p role="status" className="mt-6 rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4 text-sm text-emerald-300">{notice}</p>}
     <div className="mt-8 grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
