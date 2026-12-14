@@ -1,13 +1,19 @@
 import Link from "next/link";
 import { requireProfile } from "@/lib/auth/authorization";
 import { db } from "@/lib/db";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { MobileMenu } from "@/components/navigation/mobile-menu";
 import { MarkReadButton } from "@/components/notifications/mark-read-button";
 
 export const dynamic = "force-dynamic";
 
 export default async function NotificationsPage() {
   const profile = await requireProfile();
+  const dashboardPath = profile.role === "super_admin" ? "/admin" : profile.role === "instructor" ? "/instructor" : "/student";
+  const menuItems = profile.role === "super_admin"
+    ? [{ href: "/admin", label: "Dashboard" }, { href: "/admin/catalog", label: "Course catalogue" }, { href: "/admin/enrolments", label: "Enrolments" }, { href: "/admin/reviews", label: "Written answer grading" }, { href: "/admin/approvals", label: "Result approvals" }, { href: "/admin/certificates", label: "Certificates" }]
+    : profile.role === "instructor"
+      ? [{ href: "/instructor", label: "Dashboard" }, { href: "/instructor/courses", label: "Assigned courses" }, { href: "/instructor/assessments", label: "Assessments" }, { href: "/instructor/reviews", label: "Written answer grading" }, { href: "/notifications", label: "Notifications" }]
+      : [{ href: "/student", label: "Dashboard" }, { href: "/student/assessments", label: "Assessments" }, { href: "/student/certificates", label: "My certificates" }, { href: "/notifications", label: "Notifications" }, { href: "/programmes", label: "Public catalogue" }];
   let notifications: Array<{id:string;title:string;body:string;category:string;href:string|null;read_at:string|null;created_at:string}> = [];
   let unavailable = false;
   try {
@@ -27,10 +33,10 @@ export default async function NotificationsPage() {
       <div className="mx-auto max-w-3xl">
         <header className="flex items-center justify-between border-b border-white/10 pb-6">
           <Link href="/" className="text-xs font-black tracking-[0.25em] text-[#d6ad55]">DON TECH ACADEMY</Link>
-          <SignOutButton />
+          <MobileMenu label="Account navigation" items={menuItems} />
         </header>
         <div className="mt-10">
-          <Link href="/dashboard" className="text-xs text-[#d6ad55]">← Dashboard</Link>
+          <Link href={dashboardPath} className="text-xs text-[#d6ad55]">← Dashboard</Link>
           <h1 className="mt-4 text-3xl font-black">Notifications</h1>
           <p className="mt-2 text-sm text-white/50">Updates and announcements from your academy.</p>
         </div>
